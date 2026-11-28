@@ -1,0 +1,18 @@
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Local tooling
+.opencode
+node_modules
+
+# Build output, if a build step is added later
+dist
+dist-ssr
