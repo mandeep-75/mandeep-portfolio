@@ -47,7 +47,7 @@ itself: load it, scroll it, and check the console and network panel.
 - `opening` — sticky first screen, typographic reveal, portrait placeholder.
 - `manifesto` — word-by-word statement and portrait placeholder.
 - `selection` — nine project rows with scroll-linked image reveals.
-- `strands` — eight skills as large names.
+- `strands` — sixteen skills as large names.
 - `premiere` — pinned featured-project reveal.
 - `jury` — four service cards with image filters.
 - `submit` — three-step process.

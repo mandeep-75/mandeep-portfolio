@@ -466,16 +466,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 }
 @layer scenes {
-[data-live] #strands { timeline-scope: --strands-t1, --strands-t2, --strands-t3, --strands-t4, --strands-t5, --strands-t6, --strands-t7, --strands-t8; }
-[data-live] #strands .st__list > .st__item { view-timeline-inset: 0; }
-[data-live] #strands .st__list > li:nth-of-type(1) { view-timeline: --strands-item block, --strands-t1 block; }
-[data-live] #strands .st__list > li:nth-of-type(2) { view-timeline: --strands-item block, --strands-t2 block; }
-[data-live] #strands .st__list > li:nth-of-type(3) { view-timeline: --strands-item block, --strands-t3 block; }
-[data-live] #strands .st__list > li:nth-of-type(4) { view-timeline: --strands-item block, --strands-t4 block; }
-[data-live] #strands .st__list > li:nth-of-type(5) { view-timeline: --strands-item block, --strands-t5 block; }
-[data-live] #strands .st__list > li:nth-of-type(6) { view-timeline: --strands-item block, --strands-t6 block; }
-[data-live] #strands .st__list > li:nth-of-type(7) { view-timeline: --strands-item block, --strands-t7 block; }
-[data-live] #strands .st__list > li:nth-of-type(8) { view-timeline: --strands-item block, --strands-t8 block; }
+[data-live] #strands .st__list > .st__item { view-timeline: --strands-item block; view-timeline-inset: 0; }
 [data-live] #strands .st__list > .st__item > .st__cut > span:nth-of-type(1) { animation-timeline: --strands-item; animation-range: cover 2vh cover calc(47% - 1.76vh), cover calc(47% - 1.76vh) cover calc(50% - 2vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1), linear; animation-fill-mode: both; transform: none; }
 [data-live] #strands .st__list > .st__item > .st__cut > span:nth-child(2) { animation-timeline: --strands-item; animation-range: cover 2vh cover calc(47% - 1.76vh), cover calc(47% - 1.76vh) cover calc(50% - 2vh), cover calc(47% - 1.76vh) cover calc(50% - 2vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1), linear, linear; animation-fill-mode: both; transform: none; }
 @keyframes strands-span-st-name-translate { 0% { translate: calc(-1 * min(9vw, 120px)) 0px; } 100% { translate: 0px 0px; } }
@@ -584,13 +575,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <ul class="op__strands m-text-3" aria-label="Skills">
           <li>Full-stack</li>
           <li>React</li>
+          <li>TypeScript</li>
           <li>Python</li>
+          <li>Node.js</li>
           <li>Automation</li>
           <li>AI</li>
         </ul>
         <div class="op__intro">
-          <p class="m-text-2">Full-stack developer building scalable web applications and intelligent automation that removes the busywork.</p>
-          <p class="m-text">I design, build and ship products end to end — from the first wireframe to the deploy that stays up.</p>
+          <p class="m-text-2">Full-stack developer building scalable web apps and automation that removes busywork.</p>
           <div class="op__actions">
             <a class="m-btn" href="#contact"><span class="m-btn__label">Start a project</span></a>
             <a class="m-link m-text-3" href="#selection">See the work</a>
@@ -614,7 +606,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <p class="m-text-6">Have a product in mind?</p>
         </div>
         <a class="m-icon" href="#contact" aria-label="Go to contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-        <p class="m-text">Tell me what you're building. I read every message and reply with a straight answer.</p>
+        <p class="m-text">Tell me what you're building. I reply with a straight answer.</p>
       </aside>
     </div>
   </div>
@@ -624,7 +616,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="manifesto" class="mf wrap" data-section="manifesto">
   <div class="mf__grid">
     <p class="mf__note m-text-3">[Full-stack developer]</p>
-    <p class="mf__statement m-text-5" data-split="words">I like problems that look simple from the outside and are anything but underneath. The work is to make the complex feel obvious.</p>
+    <p class="mf__statement m-text-5" data-split="words">Simple on the outside. Complex underneath. My job is to make it obvious.</p>
   </div>
   <div class="mf__aside">
     <figure class="mf__photo mf__photo--note">
@@ -632,11 +624,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text-6">No good photo yet.</p>
     </figure>
     <div class="mf__copy">
-      <p class="m-text">I'm Mandeep, a full-stack developer specializing in React and Python. I build clean, scalable products and automation that turns messy manual workflows into reliable systems.</p>
+      <p class="m-text">I'm Mandeep, a full-stack developer. I build React and Python products that turn messy workflows into reliable systems.</p>
       <p class="m-text mf__sign"><span class="m-text-6">Mandeep Singh</span><span class="m-text-3">Full-stack developer</span></p>
     </div>
     <div class="mf__copy">
-      <p class="m-text">Two years of shipping taught me to optimize for the person on the other side of the screen: fast pages, clear states, no surprises. The stack is a means, not the point.</p>
+      <p class="m-text">Two years of shipping taught me to optimize for the person on the other side: fast pages, clear states, no surprises.</p>
       <a class="m-link m-text-3" href="#jury">How I work</a>
     </div>
   </div>
@@ -648,7 +640,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="sel__title m-text-4" style="--len:13" data-motion="cut" data-enter="90%">Selected work</h2>
     <div class="sel__headnote">
       <p class="m-text-3">[Nine selected builds]</p>
-      <p class="m-text">Nine projects, from AI pipelines to point-of-sale systems. Each one shipped, each one live or ready to run.</p>
+      <p class="m-text">Nine shipped projects, from AI pipelines to point-of-sale systems.</p>
     </div>
   </div>
   <ol id="selection-list" class="sel__list is-collapsed" data-items=":scope > .sel__row">
@@ -656,7 +648,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="sel__meta">
         <div class="sel__meta-top"><h3 class="m-text-6">EventArchive</h3><p class="sel__runtime m-text-3">Full-stack app</p></div>
         <p class="sel__by m-text-3">React · TypeScript · Supabase</p>
-        <p class="sel__logline m-text">College event archive on Supabase Postgres, Auth and Storage, with row-level security and date-derived event status.</p>
+        <p class="sel__logline m-text">College event archive with Supabase auth, storage and row-level security.</p>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[<a class="m-link" href="https://github.com/mandeep-75/eventarchive" target="_blank" rel="noreferrer">Open source · GitHub</a>]</p>
       </div>
@@ -666,7 +658,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="sel__meta">
         <div class="sel__meta-top"><h3 class="m-text-6">Report Maker</h3><p class="sel__runtime m-text-3">Web app</p></div>
         <p class="sel__by m-text-3">React · TypeScript · PDF/DOCX</p>
-        <p class="sel__logline m-text">Template-first report builder with drag-and-drop sections, a rich-text editor and PDF + DOCX export.</p>
+        <p class="sel__logline m-text">Template-first report builder with drag-and-drop sections and PDF/DOCX export.</p>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[<a class="m-link" href="https://github.com/mandeep-75/report-maker-app" target="_blank" rel="noreferrer">Open source · GitHub</a>]</p>
       </div>
@@ -676,7 +668,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="sel__meta">
         <div class="sel__meta-top"><h3 class="m-text-6">Marine Debris Detector</h3><p class="sel__runtime m-text-3">AI · computer vision</p></div>
         <p class="sel__by m-text-3">YOLO11 · ONNX Runtime Web</p>
-        <p class="sel__logline m-text">Smart India Hackathon entry that runs YOLO11 in the browser to detect sonar debris and export geotagged reports.</p>
+        <p class="sel__logline m-text">Browser-based YOLO11 detector for sonar debris with geotagged reports.</p>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[<a class="m-link" href="https://github.com/mandeep-75/sih26057-marine-debris-detector" target="_blank" rel="noreferrer">Open source · GitHub</a>]</p>
       </div>
@@ -686,7 +678,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="sel__meta">
         <div class="sel__meta-top"><h3 class="m-text-6">POS Systems</h3><p class="sel__runtime m-text-3">Product suite</p></div>
         <p class="sel__by m-text-3">React · POS · For sale</p>
-        <p class="sel__logline m-text">Point-of-sale solutions for pharmacy, grocery, clothing and restaurant businesses. Built and available for purchase.</p>
+        <p class="sel__logline m-text">Point-of-sale systems for pharmacy, grocery, clothing and restaurants.</p>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[<a class="m-link" href="https://products-showcase-delta.vercel.app/" target="_blank" rel="noreferrer">Live</a> · <a class="m-link" href="https://github.com/mandeep-75/pos-design-showcase" target="_blank" rel="noreferrer">Design showcase</a>]</p>
       </div>
@@ -696,7 +688,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="sel__meta">
         <div class="sel__meta-top"><h3 class="m-text-6">BlackLoop</h3><p class="sel__runtime m-text-3">Web app</p></div>
         <p class="sel__by m-text-3">React · Express · cheerio</p>
-        <p class="sel__logline m-text">Movie browsing platform with direct torrent magnet links and an Express/cheerio scraper API.</p>
+        <p class="sel__logline m-text">Movie browser with magnet links and an Express scraper API.</p>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[<a class="m-link" href="https://movies-react.vercel.app/" target="_blank" rel="noreferrer">Live</a> · <a class="m-link" href="https://github.com/mandeep-75/blackloop-api" target="_blank" rel="noreferrer">API</a>]</p>
       </div>
@@ -706,7 +698,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="sel__meta">
         <div class="sel__meta-top"><h3 class="m-text-6">YouTube Automation</h3><p class="sel__runtime m-text-3">AI pipeline</p></div>
         <p class="sel__by m-text-3">Python · Ollama · Automation</p>
-        <p class="sel__logline m-text">AI-powered pipeline that turns raw videos into narrated YouTube Shorts with auto-upload.</p>
+        <p class="sel__logline m-text">AI pipeline that turns raw videos into narrated Shorts and uploads them.</p>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[<a class="m-link" href="https://github.com/mandeep-75/youtube-automation" target="_blank" rel="noreferrer">Open source · GitHub</a>]</p>
       </div>
@@ -716,7 +708,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="sel__meta">
         <div class="sel__meta-top"><h3 class="m-text-6">CoC Bot</h3><p class="sel__runtime m-text-3">Automation</p></div>
         <p class="sel__by m-text-3">Python · ADB · Vision</p>
-        <p class="sel__logline m-text">Terminal bot automating Clash of Clans attacks with ADB and image recognition.</p>
+        <p class="sel__logline m-text">Terminal bot that automates Clash of Clans attacks with ADB and vision.</p>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[<a class="m-link" href="https://github.com/mandeep-75/clash-of-clans-bot" target="_blank" rel="noreferrer">GitHub</a> · <a class="m-link" href="assets/coc-bot.mp4">Watch demo</a>]</p>
       </div>
@@ -726,7 +718,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="sel__meta">
         <div class="sel__meta-top"><h3 class="m-text-6">Aurex Shopify</h3><p class="sel__runtime m-text-3">E-commerce</p></div>
         <p class="sel__by m-text-3">Liquid · Shopify</p>
-        <p class="sel__logline m-text">Custom Horizon-theme sections — hero, editorial, footer and newsletter — with a full design system.</p>
+        <p class="sel__logline m-text">Custom Shopify sections and a full design system for the Horizon theme.</p>
         <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
         <p class="sel__when m-text-3">[<a class="m-link" href="https://github.com/mandeep-75/aurex-shopify" target="_blank" rel="noreferrer">Open source · GitHub</a>]</p>
       </div>
@@ -751,22 +743,30 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 
-<!-- strands: a panel with the eight tools as large names with their role in brackets (animation: scene:strands) -->
+<!-- strands: a panel with the tools as large names with their role in brackets (animation: scene:strands) -->
 <section id="strands" class="st wrap" data-section="strands">
   <div class="st__panel m-surface">
     <div class="st__head">
       <h2 class="st__title m-text-3">Skills</h2>
-      <p class="st__lead m-text-2">The tools I reach for, and what I use them for. Pick a lane or mix them.</p>
+      <p class="st__lead m-text-2">The tools I use day to day.</p>
       <p class="st__note m-text-3">[Day to day]</p>
     </div>
-    <ul class="st__list" data-items=":scope > .st__item" data-fixed="8">
+    <ul class="st__list" data-items=":scope > .st__item">
       <li class="st__item"><span class="st__cut"><span class="st__name">React</span></span><span class="st__days m-text-3">[Frontend]</span></li>
-      <li class="st__item"><span class="st__cut"><span class="st__name">Python</span></span><span class="st__days m-text-3">[Backend]</span></li>
       <li class="st__item"><span class="st__cut"><span class="st__name">TypeScript</span></span><span class="st__days m-text-3">[Frontend]</span></li>
-      <li class="st__item"><span class="st__cut"><span class="st__name">Node.js</span></span><span class="st__days m-text-3">[APIs]</span></li>
-      <li class="st__item"><span class="st__cut"><span class="st__name">React Native</span></span><span class="st__days m-text-3">[Mobile]</span></li>
+      <li class="st__item"><span class="st__cut"><span class="st__name">JavaScript</span></span><span class="st__days m-text-3">[Language]</span></li>
       <li class="st__item"><span class="st__cut"><span class="st__name">Tailwind CSS</span></span><span class="st__days m-text-3">[UI]</span></li>
+      <li class="st__item"><span class="st__cut"><span class="st__name">Node.js</span></span><span class="st__days m-text-3">[APIs]</span></li>
+      <li class="st__item"><span class="st__cut"><span class="st__name">Express</span></span><span class="st__days m-text-3">[APIs]</span></li>
+      <li class="st__item"><span class="st__cut"><span class="st__name">Python</span></span><span class="st__days m-text-3">[Backend]</span></li>
+      <li class="st__item"><span class="st__cut"><span class="st__name">PostgreSQL</span></span><span class="st__days m-text-3">[Database]</span></li>
+      <li class="st__item"><span class="st__cut"><span class="st__name">Supabase</span></span><span class="st__days m-text-3">[Backend]</span></li>
+      <li class="st__item"><span class="st__cut"><span class="st__name">React Native</span></span><span class="st__days m-text-3">[Mobile]</span></li>
+      <li class="st__item"><span class="st__cut"><span class="st__name">Expo</span></span><span class="st__days m-text-3">[Mobile]</span></li>
+      <li class="st__item"><span class="st__cut"><span class="st__name">Shopify</span></span><span class="st__days m-text-3">[E-commerce]</span></li>
+      <li class="st__item"><span class="st__cut"><span class="st__name">Liquid</span></span><span class="st__days m-text-3">[Templates]</span></li>
       <li class="st__item"><span class="st__cut"><span class="st__name">Ollama</span></span><span class="st__days m-text-3">[AI]</span></li>
+      <li class="st__item"><span class="st__cut"><span class="st__name">Computer vision</span></span><span class="st__days m-text-3">[Vision]</span></li>
       <li class="st__item"><span class="st__cut"><span class="st__name">Automation</span></span><span class="st__days m-text-3">[Tools]</span></li>
     </ul>
   </div>
@@ -783,7 +783,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="pr__when m-text-3">[Live · 2026 · YouTube]</p>
       <div class="pr__film">
         <p class="m-text-6">YouTube Automation</p>
-        <p class="m-text">An AI pipeline that writes, narrates, edits and uploads YouTube Shorts. It turns a topic into a finished video and publishes it on a schedule — the channel above is the proof.</p>
+        <p class="m-text">An AI pipeline that turns a topic into a finished Short and publishes it on a schedule.</p>
       </div>
       <a class="m-btn" href="https://github.com/mandeep-75/youtube-automation" target="_blank" rel="noreferrer"><span class="m-btn__label">View the pipeline</span></a>
     </div>
@@ -794,26 +794,26 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="jury" class="jr wrap" data-section="jury">
   <div class="jr__head">
     <h2 class="jr__title m-text-4" style="--len:9" data-motion="cut" data-enter="90%">What I do</h2>
-    <p class="jr__lead m-text-2">Four ways I can help, from the first screen to the job that runs at 3am.</p>
+    <p class="jr__lead m-text-2">Four ways I can help, from first screen to scheduled jobs.</p>
   </div>
   <ul class="jr__grid" data-items=":scope > .jr__card">
     <li class="jr__card">
       <figure class="jr__photo"><img src="assets/service-frontend.jpg" alt="Code on a dark editor screen" width="1200" height="800" loading="lazy"></figure>
       <p class="m-text-6">Frontend engineering</p>
       <p class="jr__role m-text-3">React · TypeScript · Tailwind</p>
-      <p class="jr__quote m-text">“Interfaces that stay fast and obvious, from the first paint to the last state.”</p>
+      <p class="jr__quote m-text">“Fast, obvious interfaces from first paint to last state.”</p>
     </li>
     <li class="jr__card">
       <figure class="jr__photo"><img src="assets/service-backend.jpg" alt="Server racks with network cables" width="1200" height="800" loading="lazy"></figure>
       <p class="m-text-6">Backend &amp; APIs</p>
       <p class="jr__role m-text-3">Python · Node.js · Postgres</p>
-      <p class="jr__quote m-text">“Services that are boring in the best way: predictable, observable and quick.”</p>
+      <p class="jr__quote m-text">“Boring in the best way: predictable, observable, quick.”</p>
     </li>
     <li class="jr__card">
       <figure class="jr__photo"><img src="assets/service-ai.jpg" alt="A blue 3D AI wordmark" width="1200" height="800" loading="lazy"></figure>
       <p class="m-text-6">AI &amp; automation</p>
       <p class="jr__role m-text-3">Ollama · Whisper · Python</p>
-      <p class="jr__quote m-text">“Pipelines that read, transcribe, generate and ship without a human in the loop.”</p>
+      <p class="jr__quote m-text">“Pipelines that read, transcribe, generate and ship on their own.”</p>
     </li>
     <li class="jr__card">
       <figure class="jr__photo"><img src="assets/service-mobile.jpg" alt="A smartphone showing app icons" width="1200" height="800" loading="lazy"></figure>
@@ -828,8 +828,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="submit" class="sb wrap" data-section="submit">
   <div class="sb__grid">
     <div class="sb__lead">
-      <h2 class="sb__title m-text-5" data-motion="cut" data-enter="90%">Have something that needs building? Let's talk about it.</h2>
-      <p class="m-text">A new product, a stubborn bug, a workflow that eats your week — if it can be built, it can be built better. Tell me what you have in mind.</p>
+      <h2 class="sb__title m-text-5" data-motion="cut" data-enter="90%">Have something to build? Let's talk.</h2>
+      <p class="m-text">A new product, a stubborn bug, a workflow that eats your week — tell me what you have in mind.</p>
       <a class="m-btn" href="mailto:mandeep.dev1309@gmail.com?subject=Project%20enquiry"><span class="m-btn__label">Start a project</span></a>
     </div>
     <figure class="sb__photo" data-motion="gate"><img src="assets/work-coc.jpg" alt="A terminal running an automated workflow" width="1200" height="797" loading="lazy"></figure>
@@ -838,17 +838,17 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <li class="sb__step ruled" data-motion="rule" data-enter="95%">
       <p class="sb__num m-text-3">Step 1 · the brief</p>
       <h3 class="m-text-6">Tell me the problem</h3>
-      <p class="m-text">A short message is enough. What it needs to do, who it's for and when you need it. No spec document required.</p>
+      <p class="m-text">A short message: what it needs to do, who it's for and when you need it.</p>
     </li>
     <li class="sb__step ruled" data-motion="rule" data-enter="95%">
       <p class="sb__num m-text-3">Step 2 · the plan</p>
       <h3 class="m-text-6">We agree on the shape</h3>
-      <p class="m-text">I come back with the scope, the stack and a timeline. You get a straight answer on what is worth building first.</p>
+      <p class="m-text">I reply with scope, stack and timeline — and what to build first.</p>
     </li>
     <li class="sb__step ruled" data-motion="rule" data-enter="95%">
       <p class="sb__num m-text-3">Step 3 · the build</p>
       <h3 class="m-text-6">Ship, then keep it alive</h3>
-      <p class="m-text">Work lands in small, reviewable pieces. After launch I stay on for fixes, monitoring and the next round.</p>
+      <p class="m-text">Work lands in small, reviewable pieces. After launch I stay on for fixes and monitoring.</p>
     </li>
   </ol>
 </section>
@@ -858,7 +858,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="vn__stage">
     <div class="vn__head wrap">
       <h2 class="vn__title m-text-4" style="--len:5" data-motion="cut" data-enter="90%">Focus</h2>
-      <p class="vn__lead m-text-2">Three areas I keep coming back to. Different problems, same standard.</p>
+      <p class="vn__lead m-text-2">Three areas I keep coming back to.</p>
     </div>
     <ul class="vn__track" data-items=":scope > .vn__panel">
       <li class="vn__panel">
@@ -866,7 +866,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <div class="vn__text">
           <h3 class="m-text-6">Web platforms</h3>
           <p class="m-text-3">React · TypeScript</p>
-          <p class="m-text">Product UIs, dashboards and public sites that stay quick under real data.</p>
+          <p class="m-text">Product UIs, dashboards and public sites that stay quick.</p>
         </div>
       </li>
       <li class="vn__panel">
@@ -882,7 +882,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <div class="vn__text">
           <h3 class="m-text-6">AI tools</h3>
           <p class="m-text-3">Ollama · Whisper</p>
-          <p class="m-text">Local models and vision wired into tools people actually use.</p>
+          <p class="m-text">Local models and vision wired into everyday tools.</p>
         </div>
       </li>
     </ul>
@@ -897,23 +897,23 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div class="fq__list" data-items=":scope > .fq__item">
       <details class="fq__item ruled" data-motion="rule" data-enter="95%">
         <summary class="fq__q"><span class="m-text-6">What kind of projects do you take on?</span></summary>
-        <p class="fq__a m-text">Web apps, product frontends, APIs, mobile apps and automation. If it is software and it has a clear job to do, it is worth a conversation.</p>
+        <p class="fq__a m-text">Web apps, frontends, APIs, mobile apps and automation. If it has a clear job, it is worth a conversation.</p>
       </details>
       <details class="fq__item ruled" data-motion="rule" data-enter="95%">
         <summary class="fq__q"><span class="m-text-6">Do you work with existing codebases?</span></summary>
-        <p class="fq__a m-text">Yes. I can pick up an existing React or Python codebase, fix what is slowing it down and ship changes without rewriting everything for the sake of it.</p>
+        <p class="fq__a m-text">Yes. I can pick up a React or Python codebase, fix what is slowing it down and ship without a rewrite.</p>
       </details>
       <details class="fq__item ruled" data-motion="rule" data-enter="95%">
         <summary class="fq__q"><span class="m-text-6">How do you price a project?</span></summary>
-        <p class="fq__a m-text">By scope, not by the hour. We agree on the work and the timeline first, then I give you a fixed number so there are no surprises.</p>
+        <p class="fq__a m-text">By scope, not by the hour. We agree on the work and timeline, then I give you a fixed quote.</p>
       </details>
       <details class="fq__item ruled" data-motion="rule" data-enter="95%">
         <summary class="fq__q"><span class="m-text-6">How long does a build take?</span></summary>
-        <p class="fq__a m-text">A focused feature can land in days. A full product usually runs a few weeks. You get a realistic date before we start, not after.</p>
+        <p class="fq__a m-text">A focused feature takes days; a full product usually takes a few weeks. You get a realistic date before we start.</p>
       </details>
       <details class="fq__item ruled" data-motion="rule" data-enter="95%">
         <summary class="fq__q"><span class="m-text-6">Can you maintain it after launch?</span></summary>
-        <p class="fq__a m-text">Yes. I can stay on for fixes, monitoring and the next round of work, or hand over clean docs so your team can take it from there.</p>
+        <p class="fq__a m-text">Yes. I can stay on for fixes and monitoring, or hand over clean docs.</p>
       </details>
     </div>
   </div>
@@ -924,7 +924,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="ps__head">
     <h2 class="ps__title m-text-4" style="--len:6" data-motion="cut" data-enter="90%">Work with me</h2>
     <div class="ps__side">
-      <p class="ps__lead m-text">One clear way to work together. Pick Remote or On-site, or ask me which makes sense.</p>
+      <p class="ps__lead m-text">One clear way to work together. Pick Remote or On-site.</p>
       <div class="ps__switch" role="group" aria-label="Working style">
         <button class="m-btn-2" type="button" aria-pressed="true" data-tier="remote"><span class="m-btn__label">Remote</span></button>
         <button class="m-btn-2" type="button" aria-pressed="false" data-tier="onsite"><span class="m-btn__label">On-site</span></button>
@@ -956,7 +956,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="ct__panel m-surface" data-motion="gate">
     <h2 class="ct__title m-text-4" style="--len:7" data-motion="cut" data-enter="90%">Contact</h2>
     <div class="ct__grid">
-      <p class="ct__line m-text-2">Have a project, a question or just a good problem? I read everything and reply within a day or two.</p>
+      <p class="ct__line m-text-2">Have a project, a question or a good problem? I reply within a day or two.</p>
       <dl class="ct__list">
         <div><dt class="m-text-3">Email</dt><dd><a class="m-link" href="mailto:mandeep.dev1309@gmail.com">mandeep.dev1309@gmail.com</a></dd></div>
         <div><dt class="m-text-3">GitHub</dt><dd><a class="m-link" href="https://github.com/mandeep-75" target="_blank" rel="noreferrer">github.com/mandeep-75</a></dd></div>
