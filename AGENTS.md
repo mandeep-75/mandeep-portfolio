@@ -27,7 +27,7 @@ itself: load it, scroll it, and check the console and network panel.
 - **Keep every `data-*` attribute, section `id` and `--len` value** unless you
   are deliberately changing that section's motion. The scripts and CSS select on
   them.
-- **Relative paths only.** The site is served from `/Mandeep.dev/` on GitHub
+- **Relative paths only.** The site is served from `/mandeep-portfolio/` on GitHub
   Pages; `/assets/...` would break.
 - **No new dependencies.** No React, Vue, GSAP, framer-motion, three.js or
   WebGL. The motion is CSS scroll-driven animation plus the inline script.

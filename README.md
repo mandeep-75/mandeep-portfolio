@@ -1,6 +1,6 @@
 # Mandeep Singh — portfolio
 
-Live: <https://mandeep-75.github.io/Mandeep.dev/>
+Live: <https://mandeep-75.github.io/mandeep-portfolio/>
 
 A single-page portfolio for Mandeep Singh, full-stack developer. The site uses a
 warm, dark, editorial layout with scroll-driven CSS motion. There is no
@@ -45,7 +45,7 @@ means editing `index.html`.
   **See more** button expands the rest and becomes **See less**.
 - Every animation has a `prefers-reduced-motion` path. Do not remove it.
 - Images are local and referenced relatively, so the site works from a subpath
-  such as `/Mandeep.dev/`.
+  such as `/mandeep-portfolio/`.
 
 ## Deploy
 
