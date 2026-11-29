@@ -226,12 +226,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #strands .st__item + .st__item::before { content: "/"; margin-right: 0.22em; color: var(--color-5); }
 #strands .st__cut { position: relative; display: inline-block; white-space: nowrap; }
 #strands .st__days { font-size: 11px; letter-spacing: 0.05em; margin-top: 0.6em; color: var(--color-4); white-space: nowrap; }
+#strands .st__more-wrap { display: none; }
+#strands .st__more { gap: 10px; }
+#strands .st__more svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .3s cubic-bezier(.2, .7, .1, 1); }
+#strands .st__more[aria-expanded="true"] svg { transform: rotate(180deg); }
 @media (hover: hover) {
   #strands .st__name { transition: color .25s cubic-bezier(.2, .7, .1, 1); }
   #strands .st__item:hover .st__name { color: var(--color-7); }
 }
 @media (prefers-reduced-motion: reduce) {
   #strands .st__name { transition: none; }
+  #strands .st__more svg { transition: none; }
 }
 @media (max-width: 760px) {
   #strands .st__head { grid-template-columns: 1fr; gap: 12px; }
@@ -244,10 +249,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   #strands .st__cut { position: static; display: block; min-width: 0; white-space: normal; }
   #strands .st__name { display: block; white-space: normal; }
   #strands .st__days { margin-top: 0; margin-left: auto; text-align: right; opacity: 0.72; }
+  #strands .st__list.is-collapsed > .st__item:nth-child(n + 9) { display: none; }
+  #strands .st__list.is-collapsed > .st__item:nth-child(8) { border-bottom: 1px solid var(--color-6); }
+  #strands .st__more-wrap { display: flex; justify-content: center; padding-top: 20px; }
   [data-live] #strands .st__low { display: none; }
 }
 }
 </style>
+<noscript><style>@media (max-width: 760px) { #strands .st__list.is-collapsed > .st__item:nth-child(n + 9) { display: flex; } #strands .st__list.is-collapsed > .st__item:nth-child(8) { border-bottom: 0; } #strands .st__more-wrap { display: none; } }</style></noscript>
 <style data-part="section:premiere">
 @layer sections {
 #premiere .pr__stage { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding-block: 72px 32px; }
@@ -722,7 +731,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="st__lead m-text-2">The tools I use day to day.</p>
       <p class="st__note m-text-3">[Day to day]</p>
     </div>
-    <ul class="st__list" data-items=":scope > .st__item">
+    <ul id="strands-list" class="st__list is-collapsed" data-items=":scope > .st__item">
       <li class="st__item"><span class="st__cut"><span class="st__name">React</span></span><span class="st__days m-text-3">[Frontend]</span></li>
       <li class="st__item"><span class="st__cut"><span class="st__name">TypeScript</span></span><span class="st__days m-text-3">[Frontend]</span></li>
       <li class="st__item"><span class="st__cut"><span class="st__name">JavaScript</span></span><span class="st__days m-text-3">[Language]</span></li>
@@ -740,6 +749,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li class="st__item"><span class="st__cut"><span class="st__name">Computer vision</span></span><span class="st__days m-text-3">[Vision]</span></li>
       <li class="st__item"><span class="st__cut"><span class="st__name">Automation</span></span><span class="st__days m-text-3">[Tools]</span></li>
     </ul>
+    <div class="st__more-wrap">
+      <button class="m-btn-2 st__more" type="button" aria-expanded="false" aria-controls="strands-list">
+        <span class="m-btn__label">Show more</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5"/></svg>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -1020,6 +1035,21 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   toggle.addEventListener('click', () => setOpen(list.classList.contains('is-collapsed')));
 })();
 </script>
+<script data-part="section-script:strands">
+(() => {
+  const list = document.getElementById('strands-list');
+  const toggle = document.querySelector('.st__more');
+  if (!list || !toggle) return;
+  const label = toggle.querySelector('.m-btn__label');
+  const setOpen = open => {
+    list.classList.toggle('is-collapsed', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Show less' : 'Show more';
+    window.dispatchEvent(new Event('resize'));
+  };
+  toggle.addEventListener('click', () => setOpen(list.classList.contains('is-collapsed')));
+})();
+</script>
 <script data-part="motion-kit">
 (() => {
 const live = document.documentElement.hasAttribute('data-live');
@@ -1078,12 +1108,19 @@ if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.s
 return false;
 };
 const step = now => {
+if (!running) return;
 current += (target - current) * (1 - Math.exp(-5.3 * Math.min(0.05, (now - last) / 1000)));
 last = now;
 if (Math.abs(target - current) < 0.5) current = target;
 scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
+const cancel = () => { running = false; target = current = scrollY; };
+addEventListener('click', event => {
+const link = event.target.closest?.('a[href^="#"]');
+if (!link || (link.getAttribute('href') || '').length < 2) return;
+cancel();
+}, true);
 addEventListener('wheel', event => {
 if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
@@ -1092,7 +1129,7 @@ const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 
 target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
+kit.wheel = { stop() { paused = true; }, start() { paused = false; }, cancel };
 })();
 (() => {
 const kit = window.motionKit;
