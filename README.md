@@ -16,10 +16,11 @@ framework, no bundler and no build step.
 ## Run locally
 
 ```bash
-python3 -m http.server 5173
+npm start
 ```
 
-Open <http://localhost:5173/>. Any static file server works.
+That runs `python3 -m http.server 5173`. Open <http://localhost:5173/>. Any
+static file server works.
 
 ## Structure
 
@@ -30,9 +31,10 @@ Open <http://localhost:5173/>. Any static file server works.
 | `CREDITS.md` | Font, image and video attribution. |
 | `AGENTS.md` | Notes for people and AI agents editing the site. |
 | `README.md` | This overview. |
+| `package.json` | Convenience scripts only (`npm start`). No dependencies. |
 
-There is no `package.json`, bundler, test runner or framework. Editing the site
-means editing `index.html`.
+There is no bundler, test runner or framework. Editing the site means editing
+`index.html`.
 
 ## Editing
 

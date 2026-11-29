@@ -6,7 +6,7 @@ Everything lives in `index.html`, with local images and video in `assets/`.
 ## Commands
 
 ```bash
-python3 -m http.server 5173   # http://localhost:5173/
+npm start                     # http://localhost:5173/ (runs python3 -m http.server 5173)
 ```
 
 There is no `pnpm build`, lint or test command. The correctness gate is the page
@@ -18,6 +18,7 @@ itself: load it, scroll it, and check the console and network panel.
 | --- | --- |
 | `index.html` | Markup, inline styles and inline motion scripts. |
 | `assets/` | Project stills, service-card placeholders and `coc-bot.mp4`. |
+| `package.json` | Convenience scripts only (`npm start`). No dependencies. |
 | `LICENSE` | MIT licence, retained from the original template. |
 | `CREDITS.md` | Attribution for the template, fonts and media. |
 | `README.md` | Human-facing overview and deploy notes. |
@@ -44,8 +45,7 @@ itself: load it, scroll it, and check the console and network panel.
 
 ## Motion map
 
-- `opening` — sticky first screen, typographic reveal, portrait placeholder.
-- `manifesto` — word-by-word statement and portrait placeholder.
+- `opening` — sticky first screen, typographic reveal, portrait placeholder and a word-by-word statement.
 - `selection` — nine project rows with scroll-linked image reveals.
 - `strands` — sixteen skills as large names.
 - `premiere` — pinned featured-project reveal.

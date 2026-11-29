@@ -16,7 +16,7 @@
 <meta property="og:title" content="Mandeep Singh — Full-Stack Developer &amp; Automation Engineer">
 <meta property="og:description" content="Full-stack developer building scalable web applications and intelligent automation with React, Python and AI.">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b0a09'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%23e7b04b'%3EM%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b0a09'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%234169e1'%3EM%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -32,12 +32,12 @@
   --color-4: #a89f92;
   --color-5: #5b544a;
   --color-6: #2b2620;
-  --color-7: #e7b04b;
+  --color-7: #4169e1;
   --color-8: #7bd88f;
   --font-1: "Oswald", "Arial Narrow", Arial, sans-serif;
   --font-2: "Inter", Arial, sans-serif;
   --font-3: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
-  --radius-1: 8px;
+  --radius-1: 2px;
   --radius-2: 999px;
   --space-1: clamp(16px, 2.2vw, 28px);
   --space-2: clamp(96px, 12vw, 176px);
@@ -47,7 +47,8 @@
 <style data-part="base">
 @layer base {
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: var(--color-1); }
+html { -webkit-text-size-adjust: 100%; background: var(--color-1); scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--color-1); color: var(--color-2); font-family: var(--font-2); font-size: 16px; line-height: 1.5; font-weight: 400; overflow-x: clip; }
 body::after { content: ""; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: .05; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 160px 160px; }
 img { display: block; max-width: 100%; }
@@ -99,7 +100,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .wrap { padding-inline: var(--space-1); }
 .ruled { position: relative; }
 .ruled::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--color-6); transform-origin: left; transform: scaleX(var(--rule, 1)); }
-.mf__statement, .op__statement, .sb__title { text-wrap: balance; }
+.op__statement, .sb__title { text-wrap: balance; }
 }
 </style>
 <style data-part="section:site-nav">
@@ -127,13 +128,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #opening { position: relative; }
 #opening .op__stage { position: relative; height: 100svh; min-height: 560px; overflow: clip; }
 #opening .op__first { position: relative; height: 100%; display: flex; flex-direction: column; padding: 96px var(--space-1) 40px; }
-#opening .op__title { font-size: min(24vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * 0.455))); white-space: nowrap; }
+#opening .op__title { font-size: min(24vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * 0.455))); white-space: nowrap; padding-bottom: 0.04em; }
 #opening .op-cut, #opening .op-window { display: inline-block; vertical-align: top; }
-#opening .op-window { clip-path: inset(2px 2px 2px 2px); }
+#opening .op-window { clip-path: inset(2px 2px 2px 2px); padding-bottom: 0.16em; }
 #opening .op-window__in { display: block; }
 #opening .op-cut { padding-block: 0.06em 0.08em; }
 #opening .op-window__word { display: block; position: relative; padding: 0.06em 0.04em 0.08em; color: var(--color-7); }
-#opening .op__note { margin-top: 18px; color: var(--color-4); }
 #opening .op__info { margin-top: auto; display: grid; grid-template-columns: 2.2fr 2fr 4fr 1.4fr; gap: 24px; align-items: start; }
 #opening .op__where { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
 #opening .op__where svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
@@ -181,35 +181,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 }
 </style>
-<style data-part="section:manifesto">
-@layer sections {
-#manifesto { padding-block: var(--space-2); }
-#manifesto .mf__grid { display: grid; grid-template-columns: minmax(160px, 1fr) 4fr; gap: 24px; padding-top: 18px; border-top: 1px solid var(--color-6); }
-#manifesto .mf__note { padding-top: 0.7em; color: var(--color-4); }
-#manifesto .mf__statement { max-width: 20em; }
-#manifesto .mf__aside { display: grid; grid-template-columns: minmax(160px, 1fr) 1.6fr 1.6fr 0.8fr; gap: 24px; margin-top: clamp(48px, 6vw, 88px); align-items: start; }
-#manifesto .mf__photo { grid-column: 1; aspect-ratio: 3 / 4; border-radius: var(--radius-1); overflow: hidden; max-width: 220px; }
-#manifesto .mf__photo--note { display: grid; place-content: center; gap: 8px; padding: 14px; text-align: center; background: var(--color-3); border: 1px solid var(--color-6); }
-#manifesto .mf__photo--note .m-text-3 { color: var(--color-4); }
-#manifesto .mf__photo--note .m-text-6 { font-size: clamp(18px, 1.8vw, 24px); }
-#manifesto .mf__copy { display: grid; gap: 20px; justify-items: start; color: var(--color-4); }
-#manifesto .mf__sign { display: grid; gap: 4px; color: var(--color-2); }
-@media (max-width: 760px) {
-  #manifesto .mf__grid { grid-template-columns: 1fr; gap: 14px; }
-  #manifesto .mf__note { padding-top: 0; }
-  #manifesto .mf__aside { grid-template-columns: 1fr; gap: 28px; }
-  #manifesto .mf__photo { max-width: 150px; }
-}
-}
-</style>
 <style data-part="section:selection">
 @layer sections {
-#selection { padding-bottom: var(--space-2); }
-#selection .sel__head { display: grid; gap: 24px; padding-bottom: clamp(32px, 4vw, 56px); }
+#selection { padding-block: clamp(56px, 8vw, 120px) var(--space-2); }
+#selection .sel__head { display: grid; gap: 24px; padding-bottom: clamp(40px, 5vw, 72px); }
 #selection .sel__title { font-size: min(13vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * 0.53))); }
 #selection .sel__headnote { display: grid; grid-template-columns: minmax(160px, 1fr) 2fr 1fr; gap: 24px; color: var(--color-4); }
 #selection .sel__headnote .m-text { max-width: 34em; }
-#selection .sel__row { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; padding-block: 16px; border-top: 1px solid var(--color-6); }
+#selection .sel__list { border-bottom: 1px solid var(--color-6); }
+#selection .sel__row { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 3vw, 48px); padding-block: clamp(24px, 3vw, 40px); border-top: 1px solid var(--color-6); }
 #selection .sel__meta { position: sticky; top: 92px; align-self: start; display: grid; gap: 12px; padding-top: 4px; }
 #selection .sel__meta-top { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
 #selection .sel__runtime, #selection .sel__by, #selection .sel__when { color: var(--color-4); }
@@ -228,7 +208,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 @media (max-width: 760px) {
   #selection .sel__headnote { grid-template-columns: 1fr; gap: 10px; }
-  #selection .sel__row { grid-template-columns: 1fr; gap: 16px; padding-block: 16px 28px; }
+  #selection .sel__row { grid-template-columns: 1fr; gap: 20px; padding-block: 24px 32px; }
   #selection .sel__meta { position: static; }
 }
 }
@@ -246,12 +226,25 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #strands .st__item + .st__item::before { content: "/"; margin-right: 0.22em; color: var(--color-5); }
 #strands .st__cut { position: relative; display: inline-block; white-space: nowrap; }
 #strands .st__days { font-size: 11px; letter-spacing: 0.05em; margin-top: 0.6em; color: var(--color-4); white-space: nowrap; }
+@media (hover: hover) {
+  #strands .st__name { transition: color .25s cubic-bezier(.2, .7, .1, 1); }
+  #strands .st__item:hover .st__name { color: var(--color-7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #strands .st__name { transition: none; }
+}
 @media (max-width: 760px) {
   #strands .st__head { grid-template-columns: 1fr; gap: 12px; }
   #strands .st__note { justify-self: start; }
-  #strands .st__list { display: grid; font-size: clamp(30px, 8.6vw, 44px); row-gap: 0.28em; }
+  #strands .st__panel { padding-bottom: clamp(40px, 10vw, 64px); }
+  #strands .st__list { display: grid; grid-template-columns: minmax(0, 1fr); font-size: clamp(28px, 9vw, 44px); row-gap: 0; line-height: 1.02; }
+  #strands .st__item { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; width: 100%; padding-block: 14px; border-top: 1px solid var(--color-6); }
   #strands .st__item + .st__item::before { content: none; }
-  #strands .st__cut { white-space: normal; }
+  #strands .st__item:last-child { border-bottom: 1px solid var(--color-6); }
+  #strands .st__cut { position: static; display: block; min-width: 0; white-space: normal; }
+  #strands .st__name { display: block; white-space: normal; }
+  #strands .st__days { margin-top: 0; margin-left: auto; text-align: right; opacity: 0.72; }
+  [data-live] #strands .st__low { display: none; }
 }
 }
 </style>
@@ -391,9 +384,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #site-footer { padding: 72px var(--space-1) 28px; }
 #site-footer .ft__top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px 48px; }
 #site-footer .ft__mark { grid-column: 1 / -1; }
-#site-footer .ft__mark { font-size: min(24vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * 0.455))); padding-bottom: 0.04em; }
+#site-footer .ft__mark { font-size: min(24vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * 0.455))); padding-bottom: 0.32em; }
 #site-footer .ft__line { margin-top: 0; }
-#site-footer .ft__mail { display: inline-block; margin-top: 10px; font-family: var(--font-1); font-size: clamp(28px, 3.4vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; }
+#site-footer .ft__mail { display: inline-block; max-width: 100%; overflow-wrap: anywhere; margin-top: 10px; font-family: var(--font-1); font-size: clamp(22px, 3.4vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; }
 #site-footer .ft__nav li { padding: 14px 0 12px; }
 #site-footer .ft__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 56px; color: var(--color-4); }
 #site-footer .ft__social { display: flex; flex-wrap: wrap; gap: 18px; }
@@ -409,9 +402,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 [data-live] [data-motion~="gate"].is-in { animation-play-state: running; }
 [data-live] [data-motion~="rule"] { animation-name: motion-rule---rule; animation-duration: 1.2s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; }
 [data-live] [data-motion~="rule"].is-in { animation-play-state: running; }
-@keyframes motion-cut-clippath { 0% { clip-path: inset(-20% 100% -20% 0%); } 99.998% { clip-path: inset(-20% 0%); } 100% { clip-path: none; } }
-@keyframes motion-cut-translate { 0% { translate: -48px 0px; } 100% { translate: 0px 0px; } }
-@keyframes motion-gate-clippath { 0% { clip-path: inset(50% 0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
+@keyframes motion-cut-clippath { 0% { clip-path: inset(100% 0 -20% 0); } 99.998% { clip-path: inset(-20% 0); } 100% { clip-path: none; } }
+@keyframes motion-cut-translate { 0% { translate: 0px 28px; } 100% { translate: 0px 0px; } }
+@keyframes motion-gate-clippath { 0% { clip-path: inset(0 100% 0 0); } 99.998% { clip-path: inset(0); } 100% { clip-path: none; } }
 @keyframes motion-rule---rule { 0% { --rule: 0; } 0.002% { --rule: 0.000333; } 100% { --rule: 1; } }
 }
 </style>
@@ -433,23 +426,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes opening-div-op-info-translate { 0% { translate: 0px 0px; } 100% { translate: 0px 8vh; } }
 @keyframes opening-span-op-window-word-scale { 0% { scale: 1; } 100% { scale: 3.4; } }
 @keyframes opening-span-op-window-clippath { 0% { clip-path: inset(2px); } 100% { clip-path: inset(var(--opening-top) var(--opening-right) var(--opening-bottom) var(--opening-left)); } }
-}
-</style>
-<style data-part="scene:manifesto">
-@layer scenes {
-[data-live] #manifesto .mf__statement { view-timeline: --manifesto-statement block; view-timeline-inset: 0; }
-[data-live] #manifesto .mf__statement .w { --manifesto-steps: calc(1 + 0.3 * var(--n)); --manifesto-at: calc(0.3 * var(--i) / var(--manifesto-steps)); --manifesto-to: calc((0.3 * var(--i) + 1.3) / var(--manifesto-steps)); animation-name: manifesto-word; animation-timeline: --manifesto-statement; animation-range: cover calc(20vh + var(--manifesto-at) * (100% - 84vh)) cover calc(20vh + var(--manifesto-to) * (100% - 84vh)); animation-timing-function: linear; animation-fill-mode: both; }
-@keyframes manifesto-word { 0% { color: var(--color-5); } 38.4615% { color: var(--color-7); } 100% { color: var(--color-2); } }
+[data-live] #opening .op__statement { view-timeline: --opening-statement block; view-timeline-inset: 0; }
+[data-live] #opening .op__statement .w { --opening-word-steps: calc(1 + 0.3 * var(--n)); --opening-word-at: calc(0.3 * var(--i) / var(--opening-word-steps)); --opening-word-to: calc((0.3 * var(--i) + 1.3) / var(--opening-word-steps)); animation-name: opening-word; animation-timeline: --opening-statement; animation-range: cover calc(20vh + var(--opening-word-at) * (100% - 84vh)) cover calc(20vh + var(--opening-word-to) * (100% - 84vh)); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes opening-word { 0% { color: var(--color-5); translate: 0 0.22em; opacity: 0.25; } 38.4615% { color: var(--color-7); translate: 0 0; opacity: 1; } 100% { color: var(--color-2); translate: 0 0; opacity: 1; } }
 }
 </style>
 <style data-part="scene:selection">
 @layer scenes {
 [data-live] #selection .sel__list > .sel__row { view-timeline: --selection-item block; view-timeline-inset: 0; }
-[data-live] #selection .sel__list > .sel__row > .sel__frame { animation-name: selection-figure-sel-frame-clippath; animation-timeline: --selection-item; animation-range: cover 0% cover calc(50% - 8vh); animation-timing-function: linear; animation-fill-mode: both; }
-[data-live] #selection .sel__list > .sel__row > .sel__frame > img { animation-name: selection-figure-sel-frame-img-scale; animation-timeline: --selection-item; animation-range: cover 0% cover calc(50% - 8vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-live] #selection .sel__list > .sel__row > .sel__frame { animation-name: selection-frame-clippath; animation-timeline: --selection-item; animation-range: cover 0% cover calc(50% - 8vh); animation-timing-function: linear; animation-fill-mode: both; }
+[data-live] #selection .sel__list > .sel__row > .sel__frame > img { animation-name: selection-img-scale; animation-timeline: --selection-item; animation-range: cover 0% cover calc(50% - 8vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
 [data-live] #selection .sel__list > .sel__row > .sel__meta > .sel__bar > .sel__fill { animation-name: selection-span-sel-fill-scale; animation-timeline: --selection-item; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-@keyframes selection-figure-sel-frame-clippath { 0% { clip-path: inset(22% 0% round 8px); } 99.998% { clip-path: inset(0.0044% 0% round 8px); } 100% { clip-path: inset(0% round 8px); } }
-@keyframes selection-figure-sel-frame-img-scale { 0% { scale: 1.2; } 100% { scale: 1; } }
+@keyframes selection-frame-clippath { 0% { clip-path: inset(22% 0% round var(--radius-1)); } 99.998% { clip-path: inset(0.0044% 0% round var(--radius-1)); } 100% { clip-path: inset(0% round var(--radius-1)); } }
+@keyframes selection-img-scale { 0% { scale: 1.2; } 100% { scale: 1; } }
 @keyframes selection-span-sel-fill-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
 @media (min-width: 761px) {
   [data-live] #selection .sel__list > .sel__row > .sel__meta > .sel__bar > .sel__fill { animation-range: cover 28vh cover calc(100% - 45vh); }
@@ -461,11 +450,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 </style>
 <style data-part="scene:strands">
 @layer scenes {
+@media (min-width: 761px) {
 @media (prefers-reduced-motion: no-preference) {
   [data-live] #strands .st__low { position: absolute; left: 0; top: 0; clip-path: inset(50% 0 0 0); }
 }
-}
-@layer scenes {
 [data-live] #strands .st__list > .st__item { view-timeline: --strands-item block; view-timeline-inset: 0; }
 [data-live] #strands .st__list > .st__item > .st__cut > span:nth-of-type(1) { animation-timeline: --strands-item; animation-range: cover 2vh cover calc(47% - 1.76vh), cover calc(47% - 1.76vh) cover calc(50% - 2vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1), linear; animation-fill-mode: both; transform: none; }
 [data-live] #strands .st__list > .st__item > .st__cut > span:nth-child(2) { animation-timeline: --strands-item; animation-range: cover 2vh cover calc(47% - 1.76vh), cover calc(47% - 1.76vh) cover calc(50% - 2vh), cover calc(47% - 1.76vh) cover calc(50% - 2vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1), linear, linear; animation-fill-mode: both; transform: none; }
@@ -479,6 +467,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 [data-live] #strands .st__list > li:nth-of-type(2n+1) > .st__cut > span:nth-child(2) { animation-name: strands-span-st-cut-span-st-name-translate, strands-span-st-cut-span-st-name-opacity, strands-span-st-cut-span-st-name-visibility; }
 [data-live] #strands .st__list > li:nth-of-type(2n+2) > .st__cut > span:nth-child(2) { animation-name: strands-span-st-name-translate, strands-span-st-cut-span-st-name-opacity, strands-span-st-cut-span-st-name-visibility; }
 }
+}
 </style>
 <style data-part="scene:premiere">
 @layer scenes {
@@ -491,23 +480,26 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 [data-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
 [data-live] #premiere { view-timeline: --premiere-t1 block; view-timeline-inset: 0; }
 [data-live] #premiere .pr__frame, [data-live] #premiere .pr__frame > img, [data-live] #premiere .pr__word, [data-live] #premiere .pr__info { animation-timeline: --premiere-t1; animation-fill-mode: both; }
-[data-live] #premiere .pr__frame { animation-name: premiere-figure-pr-frame-clippath; animation-range: cover 100vh cover calc(72% - 44vh); animation-timing-function: var(--ease-power2-inout); }
-[data-live] #premiere .pr__frame > img { animation-name: premiere-figure-pr-frame-img-scale; animation-range: cover 100vh cover calc(72% - 44vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
-[data-live] #premiere .pr__word { animation-name: premiere-span-pr-word-translate; animation-range: cover calc(2% + 96vh) cover calc(72% - 44vh); animation-timing-function: var(--ease-power2-inout); transform: none; }
-[data-live] #premiere .pr__info { animation-name: premiere-div-pr-info-translate, premiere-div-pr-info-opacity, premiere-div-pr-info-visibility; animation-range: cover calc(66% - 32vh) cover calc(90% - 80vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), cubic-bezier(0.3333, 1, 0.6667, 1), linear; transform: none; }
-@keyframes premiere-figure-pr-frame-clippath { 0% { clip-path: inset(var(--premiere-pill-y) var(--premiere-pill-x) round 999px); } 100% { clip-path: inset(0px round 8px); } }
-@keyframes premiere-figure-pr-frame-img-scale { 0% { scale: 1.45; } 100% { scale: 1; } }
-@keyframes premiere-span-pr-word-translate { 0% { translate: var(--premiere-travel) 0px; } 100% { translate: 0px 0px; } }
-@keyframes premiere-div-pr-info-translate { 0% { translate: 0px 40px; } 100% { translate: 0px 0px; } }
-@keyframes premiere-div-pr-info-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes premiere-div-pr-info-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { visibility: visible; } }
+[data-live] #premiere .pr__frame { animation-name: premiere-frame-shutter; animation-range: cover 100vh cover calc(72% - 44vh); animation-timing-function: var(--ease-power2-inout); }
+[data-live] #premiere .pr__frame > img { animation-name: premiere-img-settle; animation-range: cover 100vh cover calc(72% - 44vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
+[data-live] #premiere .pr__word { animation-range: cover calc(2% + 96vh) cover calc(72% - 44vh); animation-timing-function: var(--ease-power2-inout); transform: none; }
+[data-live] #premiere .pr__word--a { animation-name: premiere-word-down; }
+[data-live] #premiere .pr__word--b { animation-name: premiere-word-up; }
+[data-live] #premiere .pr__info { animation-name: premiere-info-translate, premiere-info-opacity, premiere-info-visibility; animation-range: cover calc(66% - 32vh) cover calc(90% - 80vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), cubic-bezier(0.3333, 1, 0.6667, 1), linear; transform: none; }
+@keyframes premiere-frame-shutter { 0% { clip-path: inset(48% 0 48% 0 round var(--radius-1)); } 100% { clip-path: inset(0 round var(--radius-1)); } }
+@keyframes premiere-img-settle { 0% { scale: 1.35; translate: 0 -3%; } 100% { scale: 1; translate: 0 0; } }
+@keyframes premiere-word-down { 0% { translate: 0 -1.1em; } 100% { translate: 0 0; } }
+@keyframes premiere-word-up { 0% { translate: 0 1.1em; } 100% { translate: 0 0; } }
+@keyframes premiere-info-translate { 0% { translate: 0 28px; } 100% { translate: 0 0; } }
+@keyframes premiere-info-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes premiere-info-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { visibility: visible; } }
 }
 </style>
 <style data-part="scene:jury">
 @layer scenes {
 [data-live] #jury .jr__grid { view-timeline: --jury-t1 block; view-timeline-inset: 0; }
-[data-live] #jury .jr__grid > .jr__card > .jr__photo > img { animation-name: jury-figure-jr-photo-img-filter; animation-timeline: --jury-t1; animation-range: cover calc(12vh - 14.9159vh * var(--i) + 17.757% * var(--i)) cover calc(46.729% + 17.757% * var(--i) - 27.2523vh - 14.9159vh * var(--i)); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); animation-fill-mode: both; }
-@keyframes jury-figure-jr-photo-img-filter { 0% { filter: invert(1) grayscale(1) contrast(1.15); } 100% { filter: invert(0) grayscale(0) contrast(1); } }
+[data-live] #jury .jr__grid > .jr__card > .jr__photo > img { animation-name: jury-img-develop; animation-timeline: --jury-t1; animation-range: cover calc(12vh - 14.9159vh * var(--i) + 17.757% * var(--i)) cover calc(46.729% + 17.757% * var(--i) - 27.2523vh - 14.9159vh * var(--i)); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); animation-fill-mode: both; }
+@keyframes jury-img-develop { 0% { filter: grayscale(1) contrast(1.1) brightness(0.55); scale: 1.14; rotate: 1.2deg; } 100% { filter: grayscale(0) contrast(1) brightness(1); scale: 1; rotate: 0deg; } }
 }
 </style>
 <style data-part="scene:venues">
@@ -520,6 +512,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
   [data-live] #venues .vn__panel { width: 80vw; }
 }
+@media (prefers-reduced-motion: no-preference) and (min-width: 761px) and (max-height: 860px) {
+  [data-live] #venues .vn__stage { padding-block: 48px 20px; }
+  [data-live] #venues .vn__photo { width: 100%; height: clamp(220px, 40svh, 360px); }
+}
 }
 @layer scenes {
 [data-live] #venues .vn-stage-room { view-timeline: --venues-t1 block; view-timeline-inset: 0; }
@@ -529,17 +525,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 [data-live] #venues .vn__track { animation-name: venues-ul-vn-track-translate; }
 [data-live] #venues .vn__track > .vn__panel > .vn__photo > img { animation-name: venues-figure-vn-photo-img-translate; scale: 1.14; }
 @keyframes venues-ul-vn-track-translate { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--venues-travel)) 0px; } }
-@keyframes venues-figure-vn-photo-img-translate { 0% { translate: -6% 0px; } 100% { translate: 6% 0px; } }
+@keyframes venues-figure-vn-photo-img-translate { 0% { translate: 8% 0px; } 100% { translate: -8% 0px; } }
 }
 </style>
 <style data-part="scene:passes">
 @layer scenes {
 [data-live] #passes .ps__list > .ps__ticket { view-timeline: --passes-item block; view-timeline-inset: 0; }
-[data-live] #passes .ps__list > .ps__ticket > .ps__stub { animation-name: passes-div-ps-stub-translate, passes-div-ps-stub-rotate-2; animation-timeline: --passes-item; animation-range: cover calc(100% - 106vh) cover calc(100% - 70vh); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); animation-fill-mode: both; transform: none; transform-origin: calc(100% + var(--i) * -100%) 0%; }
-[data-live] #passes .ps__list > li:first-of-type > .ps__stub { animation-name: passes-div-ps-stub-translate, passes-div-ps-stub-rotate; }
-@keyframes passes-div-ps-stub-translate { 0% { translate: 0px 34px; } 100% { translate: 0px 0px; } }
-@keyframes passes-div-ps-stub-rotate { 0% { rotate: 7deg; } 100% { rotate: 0deg; } }
-@keyframes passes-div-ps-stub-rotate-2 { 0% { rotate: -7deg; } 100% { rotate: 0deg; } }
+[data-live] #passes .ps__list > .ps__ticket > .ps__stub { animation-name: passes-stub-slide, passes-stub-wipe; animation-timeline: --passes-item; animation-range: cover calc(100% - 106vh) cover calc(100% - 70vh); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1), linear; animation-fill-mode: both; transform: none; }
+@keyframes passes-stub-slide { 0% { translate: -24px 0; } 100% { translate: 0 0; } }
+@keyframes passes-stub-wipe { 0% { clip-path: inset(0 100% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
 }
 </style>
 <script data-part="motion-gate">
@@ -569,7 +563,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="op__stage">
     <div class="op__first">
       <h1 class="op__title m-text-7" style="--len:13"><span class="op-cut"><span class="op-cut__in">Mandeep</span></span> <span class="op-window"><span class="op-window__in"><span class="op-window__word">Singh</span></span></span></h1>
-      <p class="op__note m-text-3">[Portrait in progress — no good photo yet]</p>
       <div class="op__info">
         <p class="op__where m-text-3"><span>India</span><span class="op__dot" aria-hidden="true"></span><span>Available</span></p>
         <ul class="op__strands m-text-3" aria-label="Skills">
@@ -599,7 +592,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="op__portrait-sub m-text">The work is the proof for now.</p>
     </div>
     <div class="op__second-inner">
-      <p class="op__statement m-text-5">I build software that gets out of the way and does the work.</p>
+      <p class="op__statement m-text-5" data-split="words">I build software that gets out of the way and does the work.</p>
       <aside class="op__card" aria-label="Availability">
         <div class="op__card-title">
           <p class="m-text-3">[Open for new work]</p>
@@ -608,28 +601,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <a class="m-icon" href="#contact" aria-label="Go to contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         <p class="m-text">Tell me what you're building. I reply with a straight answer.</p>
       </aside>
-    </div>
-  </div>
-</section>
-
-<!-- manifesto: a two-sentence statement lit word by word, a portrait and two short paragraphs signed by Mandeep (animation: scene:manifesto) -->
-<section id="manifesto" class="mf wrap" data-section="manifesto">
-  <div class="mf__grid">
-    <p class="mf__note m-text-3">[Full-stack developer]</p>
-    <p class="mf__statement m-text-5" data-split="words">Simple on the outside. Complex underneath. My job is to make it obvious.</p>
-  </div>
-  <div class="mf__aside">
-    <figure class="mf__photo mf__photo--note">
-      <p class="m-text-3">[Portrait in progress]</p>
-      <p class="m-text-6">No good photo yet.</p>
-    </figure>
-    <div class="mf__copy">
-      <p class="m-text">I'm Mandeep, a full-stack developer. I build React and Python products that turn messy workflows into reliable systems.</p>
-      <p class="m-text mf__sign"><span class="m-text-6">Mandeep Singh</span><span class="m-text-3">Full-stack developer</span></p>
-    </div>
-    <div class="mf__copy">
-      <p class="m-text">Two years of shipping taught me to optimize for the person on the other side: fast pages, clear states, no surprises.</p>
-      <a class="m-link m-text-3" href="#jury">How I work</a>
     </div>
   </div>
 </section>
@@ -772,7 +743,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 
-<!-- premiere: featured project as a pinned screen: a small pill of a still widens to the full frame while the words Featured and Project travel to the edges, then the project details (animation: scene:premiere) -->
+<!-- premiere: featured project as a pinned screen: a thin horizontal shutter opens into the full frame while the words Featured and Work settle in from above and below, then the project details (animation: scene:premiere) -->
 <section id="premiere" class="pr" data-section="premiere">
   <div class="pr__stage wrap">
     <div class="pr__screen">
@@ -790,7 +761,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 
-<!-- jury: four services as cards with name, stack and a line, each with a still; stills develop from negative to positive (animation: scene:jury) -->
+<!-- jury: four services as cards with name, stack and a line, each with a still; stills develop from grayscale to full colour (animation: scene:jury) -->
 <section id="jury" class="jr wrap" data-section="jury">
   <div class="jr__head">
     <h2 class="jr__title m-text-4" style="--len:9" data-motion="cut" data-enter="90%">What I do</h2>
@@ -832,7 +803,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text">A new product, a stubborn bug, a workflow that eats your week — tell me what you have in mind.</p>
       <a class="m-btn" href="mailto:mandeep.dev1309@gmail.com?subject=Project%20enquiry"><span class="m-btn__label">Start a project</span></a>
     </div>
-    <figure class="sb__photo" data-motion="gate"><img src="assets/work-coc.jpg" alt="A terminal running an automated workflow" width="1200" height="797" loading="lazy"></figure>
+    <figure class="sb__photo" data-motion="gate"><img src="assets/service-frontend.jpg" alt="Code on a dark editor screen" width="1200" height="800" loading="lazy"></figure>
   </div>
   <ol class="sb__steps" data-items=":scope > .sb__step">
     <li class="sb__step ruled" data-motion="rule" data-enter="95%">
@@ -1252,18 +1223,6 @@ motionKit.scene("opening", () => {
 motionKit.scene("strands", () => {
   const copy = (element, deep, attrs = {}) => { const el = element.cloneNode(deep); for (const [k, v] of Object.entries(attrs)) v == null ? el.removeAttribute(k) : el.setAttribute(k, v); return el; };
   document.querySelectorAll("#strands .st__list > .st__item > .st__cut").forEach((parent, i) => parent.append(copy(parent.querySelector(":scope > span:nth-of-type(1)"), true, { "class": "st__name st__low", "aria-hidden": "true", "style": null })));
-});
-</script>
-<script data-part="scene-script:premiere">
-motionKit.scene("premiere", () => {
-  const section = document.getElementById("premiere"), frame = section.querySelector(".pr__frame"), [first, second] = section.querySelectorAll(".pr__word");
-  motionKit.measure(() => {
-    const box = motionKit.box(frame), word = motionKit.box(first), other = motionKit.box(second);
-    const pillWidth = Math.min(box.w * 0.22, 230), pillHeight = Math.min(pillWidth * 0.46, box.h * 0.5), centre = box.x + box.w / 2;
-    motionKit.set(frame, { "--premiere-pill-x": `${(box.w - pillWidth) / 2}px`, "--premiere-pill-y": `${(box.h - pillHeight) / 2}px` });
-    motionKit.set(first, { "--premiere-travel": `${Math.max(0, centre - pillWidth / 2 - 18 - (word.x + word.w))}px` });
-    motionKit.set(second, { "--premiere-travel": `${Math.min(0, centre + pillWidth / 2 + 18 - other.x)}px` });
-  });
 });
 </script>
 <script data-part="scene-script:venues">
