@@ -7,6 +7,7 @@
 ## Images and video
 
 - `assets/work-*.jpg` — project screenshots supplied by Mandeep Singh.
+- `assets/portrait.jpg` — portrait illustration supplied by Mandeep Singh.
 - `assets/coc-bot.mp4` — CoC Bot demo supplied by Mandeep Singh.
 - `assets/service-*.jpg` — temporary service-card placeholders downloaded from
   [Unsplash](https://unsplash.com/license). Replace them with project stills when

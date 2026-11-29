@@ -125,10 +125,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 </style>
 <style data-part="section:opening">
 @layer sections {
-#opening { position: relative; }
+#opening { position: relative; --opening-title-drop: clamp(24px, 4.5svh, 56px); }
 #opening .op__stage { position: relative; height: 100svh; min-height: 560px; overflow: clip; }
 #opening .op__first { position: relative; height: 100%; display: flex; flex-direction: column; padding: 96px var(--space-1) 40px; }
-#opening .op__title { font-size: min(24vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * 0.455))); white-space: nowrap; padding-bottom: 0.04em; }
+#opening .op__title { font-size: min(24vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * 0.455))); white-space: nowrap; padding-bottom: 0.04em; margin-top: var(--opening-title-drop); }
 #opening .op-cut, #opening .op-window { display: inline-block; vertical-align: top; }
 #opening .op-window { clip-path: inset(2px 2px 2px 2px); padding-bottom: 0.16em; }
 #opening .op-window__in { display: block; }
@@ -144,10 +144,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #opening .op__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 6px; }
 #opening .op__edition { justify-self: end; text-align: right; }
 #opening .op__second { position: relative; height: 100svh; min-height: 560px; overflow: clip; display: flex; align-items: flex-end; background: var(--color-1); }
-#opening .op__second::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--color-1) 45%, transparent) 62%, color-mix(in srgb, var(--color-1) 82%, transparent) 100%); }
-#opening .op__portrait { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; gap: 12px; text-align: center; padding: var(--space-1); background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--color-3) 78%, transparent), var(--color-1) 72%); }
-#opening .op__portrait .m-text-3, #opening .op__portrait-sub { color: var(--color-4); }
-#opening .op__portrait-title { color: var(--color-2); }
+#opening .op__second::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--color-1) 45%, transparent) 62%, color-mix(in srgb, var(--color-1) 82%, transparent) 100%); }
+#opening .op__portrait { position: absolute; inset: 0; z-index: 0; overflow: clip; background: var(--color-1); }
+#opening .op__portrait-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
 #opening .op__second-inner { position: relative; z-index: 2; width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; padding: 0 var(--space-1) 44px; }
 #opening .op__statement { max-width: 11.5em; }
 #opening .op__card { border-radius: var(--radius-1); color: var(--color-2); display: grid; grid-template-columns: 1fr auto; gap: 18px 20px; width: min(420px, 100%); padding: 18px; background: color-mix(in srgb, var(--color-3) 88%, transparent); }
@@ -567,7 +566,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <button class="m-btn-2 nav__menu" type="button" aria-expanded="false" aria-controls="nav-list"><span class="m-btn__label" data-open-label="Close">Menu</span></button>
 </header>
 <main id="main">
-<!-- opening: two screens: the name with a typographic reveal, an info row and a call to action; then a portrait placeholder with a statement and an availability card (animation: scene:opening) -->
+<!-- opening: two screens: the name with a typographic reveal, an info row and a call to action; then a full-bleed portrait with a statement and an availability card (animation: scene:opening) -->
 <section id="opening" class="op" data-section="opening">
   <div class="op__stage">
     <div class="op__first">
@@ -596,9 +595,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
   <div class="op__second">
     <div class="op__portrait">
-      <p class="m-text-3">[Portrait in progress]</p>
-      <p class="op__portrait-title m-text-5">No good photo yet.</p>
-      <p class="op__portrait-sub m-text">The work is the proof for now.</p>
+      <img class="op__portrait-img" src="assets/portrait.jpg" alt="Portrait of Mandeep Singh" width="1915" height="821" fetchpriority="high" decoding="async">
     </div>
     <div class="op__second-inner">
       <p class="op__statement m-text-5" data-split="words">I build software that gets out of the way and does the work.</p>
