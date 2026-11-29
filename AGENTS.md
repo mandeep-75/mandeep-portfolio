@@ -1,16 +1,26 @@
 # Agent notes — Mandeep Singh portfolio
 
 A single-file static portfolio. **No framework, no bundler, no build step.**
-Everything lives in `index.html`, with local images and video in `assets/`.
+Markup, styles and motion scripts all live in `index.html`; media in `assets/`.
 
 ## Commands
 
 ```bash
-npm start                     # http://localhost:5173/ (runs python3 -m http.server 5173)
+npm start      # http://127.0.0.1:5173/
+npm run dev    # identical
+npm run serve  # identical
 ```
 
-There is no `pnpm build`, lint or test command. The correctness gate is the page
-itself: load it, scroll it, and check the console and network panel.
+All three run `python3 -m http.server 5173 --bind 127.0.0.1`. There is no build,
+lint, typecheck or test command, and no CI. The correctness gate is the page
+itself: load it, scroll it, read the console.
+
+## Deploy
+
+GitHub Pages serves the **`gh-pages`** branch at `/` — not `main`. The two
+branches are currently identical commits, so pushing only to `main` publishes
+nothing. Push both.
+Live: <https://mandeep-75.github.io/mandeep-portfolio/>
 
 ## File map
 
@@ -18,49 +28,85 @@ itself: load it, scroll it, and check the console and network panel.
 | --- | --- |
 | `index.html` | Markup, inline styles and inline motion scripts. |
 | `assets/` | Project stills, service-card placeholders and `coc-bot.mp4`. |
-| `package.json` | Convenience scripts only (`npm start`). No dependencies. |
+| `package.json` | Three identical `python3 -m http.server` scripts. No dependencies. |
 | `LICENSE` | MIT licence, retained from the original template. |
 | `CREDITS.md` | Attribution for the template, fonts and media. |
-| `README.md` | Human-facing overview and deploy notes. |
+| `README.md` | Human-facing overview. Its "Deploy" section names the wrong branch. |
+
+`.opencode/` is gitignored and only holds the OpenCode plugin dependency — it is
+not part of the site. A stray `pnpm-lock.yaml` and an almost-empty `node_modules/`
+are untracked leftovers from a `pnpm` run; there are no dependencies, so do not
+`npm install` or commit them.
 
 ## Rules
 
-- **Keep every `data-*` attribute, section `id` and `--len` value** unless you
-  are deliberately changing that section's motion. The scripts and CSS select on
-  them.
-- **Relative paths only.** The site is served from `/mandeep-portfolio/` on GitHub
-  Pages; `/assets/...` would break.
+- **Relative paths only.** The site is served from `/mandeep-portfolio/`; a
+  leading `/assets/...` breaks it.
 - **No new dependencies.** No React, Vue, GSAP, framer-motion, three.js or
-  WebGL. The motion is CSS scroll-driven animation plus the inline script.
-- **Preserve the reduced-motion branch.** Content must be visible without
-  animation. Never rely on an animation's end state.
-- **Animate only `transform`, `opacity`, `clip-path`, `filter` and CSS custom
-  properties** — never layout properties.
-- **Images stay local.** Do not hotlink remote image URLs. Temporary
-  service-card placeholders are downloaded locally and listed in `CREDITS.md`.
-- **Do not invent facts, prices or employment history.** The copy is deliberately
-  general; keep it honest.
-- The contact email is `mandeep.dev1309@gmail.com`. Social links are GitHub,
-  LinkedIn, X and YouTube; keep them consistent with the footer.
+  WebGL. The motion is CSS scroll-driven animation plus the inline scripts.
+- **Animate only `transform`, `translate`, `scale`, `opacity`, `clip-path`,
+  `filter` and CSS custom properties** — never layout properties.
+- **Preserve every `prefers-reduced-motion` branch.** Content must be readable
+  without motion; never rely on an animation's end state to reveal it.
+- **Keep every `data-*` attribute, section `id` and `--len` value** unless you
+  are deliberately changing that section's motion. The scripts and CSS select
+  on them.
+- **Images stay local.** Do not hotlink remote image URLs. The service-card
+  images are temporary Unsplash placeholders, listed in `CREDITS.md`.
+- **Do not invent facts, prices or employment history.** The copy is
+  deliberately general; keep it honest.
+- Email is `mandeep.dev1309@gmail.com`. Socials are GitHub, LinkedIn, X and
+  YouTube; keep the contact section and footer consistent.
 
-## Motion map
+## The motion system — read before touching animation
 
-- `opening` — sticky first screen, typographic reveal, portrait placeholder and a word-by-word statement.
-- `selection` — nine project rows with scroll-linked image reveals.
-- `strands` — sixteen skills as large names.
-- `premiere` — pinned featured-project reveal.
-- `jury` — four service cards with image filters.
-- `submit` — three-step process.
-- `venues` — pinned horizontal focus panels.
-- `faq` — native `<details>`.
-- `passes` — one work option with a Remote/On-site switch.
-- `contact` — four contact lines.
-- `footer` — wordmark, links and socials.
+- **Everything is gated on `data-live`.** The `motion-gate` script sets it on
+  `<html>` only when `prefers-reduced-motion: no-preference` **and**
+  `CSS.supports('animation-timeline: view()')`. All scroll-driven CSS is scoped
+  to `[data-live]`, and `motionKit` no-ops without it. A screenshot with nothing
+  animating, or a "the animation is missing" report, is usually just this gate —
+  check it before debugging anything else.
+- **`motionKit.scene(id)` fails soft.** On a thrown error it sets that scene's
+  `<style data-part="scene:ID">` to `media="not all"`, so the section silently
+  renders static and logs `[motion-kit] scene <id> failed`. Always read the
+  console: a static section is a bug, not a design.
+- **Scene scripts mutate the DOM at runtime.** `scene-script:strands` appends a
+  duplicate `.st__name.st__low` (`aria-hidden`) inside each strand, and
+  `scene-script:venues` wraps `.vn__stage` in `.vn-stage-room` +
+  `.vn-stage-room-space`. Rendered DOM ≠ source markup. Do not "clean up" the
+  injected nodes or restructure those two sections.
+- **`--len` is a hand-tuned width constant, not a character count.** Display
+  titles size themselves as
+  `calc((100vw - 2 * var(--space-1)) / (var(--len) * K))`. "Work with me" is 12
+  characters and uses `--len:6`. Change a title's copy and you must re-tune
+  `--len`, or the type overflows or underfills.
+- **Collapse thresholds are duplicated.** "See more" is `is-collapsed` plus
+  `:nth-child(n + 5)` on `#selection` (first 4 of 9 rows) and
+  `:nth-child(n + 9)` on `#strands` inside `max-width: 760px` (first 8 of 16,
+  plus a bottom border on `:nth-child(8)`). Each rule has a paired `<noscript>`
+  override so the no-JS page shows everything. Change a count and update both.
+- The opening name's vertical offset is `--opening-title-drop` on `#opening`.
+
+## Section map
+
+| Section | Contents |
+| --- | --- |
+| `opening` | Sticky first screen: name reveal, info row, portrait placeholder, word-by-word statement. |
+| `selection` | 9 project rows, first 4 visible, scroll-linked image reveals. |
+| `strands` | 16 skills as large names. |
+| `premiere` | Pinned featured-project reveal. |
+| `jury` | 4 service cards with image filters. |
+| `submit` | Lead block plus 3 process steps. |
+| `venues` | 3 pinned horizontal focus panels. |
+| `faq` | 5 native `<details>`. |
+| `passes` | 1 work ticket with a Remote/On-site switch. |
+| `contact` | 4 lines: email, GitHub, LinkedIn, location. |
+| `footer` | Wordmark, links and socials. |
 
 ## Before calling it done
 
-1. Serve the folder and open it at 1440×900 and 390×844.
-2. Check the console for errors and the network panel for 404s.
-3. Scroll the whole page; confirm no horizontal overflow and no invisible text.
-4. Toggle reduced motion and reload; the content must still be present.
-5. Confirm the CoC demo link opens `assets/coc-bot.mp4`.
+1. `npm start`, then check 1440×900 and 390×844.
+2. Console clean, network panel free of 404s.
+3. Scroll the whole page: no horizontal overflow, no invisible text.
+4. Emulate `prefers-reduced-motion: reduce` and reload — all content present.
+5. The CoC "Watch demo" link opens `assets/coc-bot.mp4`.
