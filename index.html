@@ -180,6 +180,47 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 }
 </style>
+<style data-part="section:pos-suite">
+@layer sections {
+#pos-suite {
+  /* slightly lifted from the POS red so ink and cream both clear AA on it */
+  --posb-red: #e5383b;
+  background: var(--posb-red);
+  color: var(--color-1);
+  border-block: 1px solid color-mix(in srgb, var(--color-1) 30%, transparent);
+}
+#pos-suite .posb__inner { padding-block: clamp(24px, 3vw, 40px); }
+#pos-suite .posb__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: clamp(16px, 2vw, 24px); border-bottom: 1px solid color-mix(in srgb, var(--color-1) 26%, transparent); }
+#pos-suite .posb__kicker { color: var(--color-1); }
+#pos-suite .posb__stamp { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid color-mix(in srgb, var(--color-1) 55%, transparent); border-radius: var(--radius-2); color: var(--color-1); transform: rotate(-3deg); }
+#pos-suite .posb__stamp::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+#pos-suite .posb__grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .75fr); gap: clamp(24px, 4vw, 64px); align-items: end; padding-top: clamp(18px, 2.4vw, 30px); }
+#pos-suite .posb__title { font-family: var(--font-1); font-size: clamp(56px, 10.4vw, 156px); font-weight: 600; line-height: .82; letter-spacing: -.05em; text-transform: uppercase; color: var(--color-2); }
+#pos-suite .posb__title em { font-style: normal; color: var(--color-1); }
+#pos-suite .posb__body { display: grid; justify-items: start; gap: 12px; padding-bottom: 6px; }
+#pos-suite .posb__meta { color: var(--color-1); }
+#pos-suite .posb__desc { max-width: 27em; color: var(--color-1); font-size: clamp(16px, 1.2vw, 18px); line-height: 1.45; text-wrap: pretty; }
+#pos-suite .posb__cta { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; padding: 0 18px; border-radius: var(--radius-2); background: var(--color-2); color: var(--color-1); transition: background-color .3s, color .3s; }
+#pos-suite .posb__cta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .3s cubic-bezier(.2, .7, .1, 1); }
+@media (hover: hover) {
+  #pos-suite .posb__cta:hover { background: var(--color-1); color: var(--color-2); }
+  #pos-suite .posb__cta:hover svg { transform: translateX(3px); }
+}
+#pos-suite .posb__cta:focus-visible { outline-color: var(--color-2); }
+@media (prefers-reduced-motion: reduce) {
+  #pos-suite .posb__cta, #pos-suite .posb__cta svg { transition: none; }
+}
+@media (max-width: 900px) {
+  #pos-suite .posb__grid { grid-template-columns: 1fr; gap: 22px; align-items: start; }
+  #pos-suite .posb__body { padding-bottom: 0; }
+}
+@media (max-width: 560px) {
+  #pos-suite .posb__title { font-size: clamp(48px, 15.5vw, 76px); }
+  #pos-suite .posb__head { align-items: flex-start; }
+  #pos-suite .posb__stamp { transform: rotate(-2deg); }
+}
+}
+</style>
 <style data-part="section:selection">
 @layer sections {
 #selection { padding-block: clamp(56px, 8vw, 120px) var(--space-2); }
@@ -611,13 +652,34 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 
-<!-- selection: nine projects, each with category, stack, description, link and a still (animation: scene:selection) -->
+<!-- pos-suite: a compact red band that spotlights the four point-of-sale systems -->
+<section id="pos-suite" class="posb" data-section="pos-suite" aria-labelledby="posb-title">
+  <div class="posb__inner wrap">
+    <div class="posb__head">
+      <p class="posb__kicker m-text-3">Product suite</p>
+      <p class="posb__stamp m-text-3">For sale</p>
+    </div>
+    <div class="posb__grid">
+      <h2 id="posb-title" class="posb__title" data-motion="cut" data-enter="90%">POS <em>Systems</em></h2>
+      <div class="posb__body">
+        <p class="posb__meta m-text-3">React · POS · For sale</p>
+        <p class="posb__desc m-text">Point-of-sale systems for pharmacy, grocery, clothing and restaurants.</p>
+        <a class="posb__cta" href="pos/index.html">
+          <span class="m-text-3">Live · Design showcase</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- selection: eight projects, each with category, stack, description, link and a still (animation: scene:selection) -->
 <section id="selection" class="sel wrap" data-section="selection">
   <div class="sel__head">
     <h2 class="sel__title m-text-4" style="--len:13" data-motion="cut" data-enter="90%">Selected work</h2>
     <div class="sel__headnote">
-      <p class="m-text-3">[Nine selected builds]</p>
-      <p class="m-text">Nine shipped projects, from AI pipelines to point-of-sale systems.</p>
+      <p class="m-text-3">[Eight selected builds]</p>
+      <p class="m-text">Eight shipped projects, from AI pipelines to Shopify and native apps.</p>
     </div>
   </div>
   <ol id="selection-list" class="sel__list is-collapsed" data-items=":scope > .sel__row">
@@ -650,16 +712,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="sel__when m-text-3">[<a class="m-link" href="https://github.com/mandeep-75/sih26057-marine-debris-detector" target="_blank" rel="noreferrer">Open source · GitHub</a>]</p>
       </div>
       <figure class="sel__frame"><img src="assets/work-sonar.jpg" alt="Marine Debris Detector upload screen with sample sonar scans" width="1200" height="800" loading="lazy"></figure>
-    </li>
-    <li class="sel__row">
-      <div class="sel__meta">
-        <div class="sel__meta-top"><h3 class="m-text-6">POS Systems</h3><p class="sel__runtime m-text-3">Product suite</p></div>
-        <p class="sel__by m-text-3">React · POS · For sale</p>
-        <p class="sel__logline m-text">Point-of-sale systems for pharmacy, grocery, clothing and restaurants.</p>
-        <div class="sel__bar" aria-hidden="true"><span class="sel__fill"></span></div>
-        <p class="sel__when m-text-3">[<a class="m-link" href="pos/index.html">Live · Design showcase</a>]</p>
-      </div>
-      <figure class="sel__frame"><img src="assets/work-pos.jpg?v=2" alt="POS Systems landing page with the oversized title and four-register ledger" width="1200" height="800" loading="lazy"></figure>
     </li>
     <li class="sel__row">
       <div class="sel__meta">
