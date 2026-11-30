@@ -11,6 +11,7 @@
   --color-6: #2b2620;
   --color-7: #4169e1;
   --color-8: #7bd88f;
+  --color-9: #c81e1e;
   --font-1: "Oswald", "Arial Narrow", Arial, sans-serif;
   --font-2: "Inter", Arial, sans-serif;
   --font-3: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
@@ -69,6 +70,16 @@ svg { display: block; }
 ::selection { background: var(--color-7); color: var(--color-1); }
 
 .wrap { padding-inline: var(--space-1); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 .mono {
   font-family: var(--font-3);
   font-size: 12.5px;
@@ -86,6 +97,52 @@ svg { display: block; }
   color: var(--color-5);
 }
 .muted { color: var(--color-4); }
+
+/* ── Sale ticker ─────────────────────────────────────────── */
+
+.ticker {
+  overflow: hidden;
+  background: var(--color-9);
+  color: #fff;
+  border-bottom: 1px solid rgba(11, 10, 9, .4);
+}
+
+.ticker__link {
+  display: block;
+  padding-block: 7px;
+  font-family: var(--font-3);
+  font-size: 11.5px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker__link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker 26s linear infinite;
+  will-change: transform;
+}
+.ticker__group { padding-right: 3rem; }
+
+@keyframes ticker {
+  to { transform: translate3d(-16.6667%, 0, 0); }
+}
+
+@media (hover: hover) {
+  .ticker__link:hover .ticker__track { animation-play-state: paused; }
+}
+.ticker__link:focus-visible .ticker__track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track { animation: none; transform: none; will-change: auto; }
+}
 
 /* ── Top bar ─────────────────────────────────────────────── */
 
