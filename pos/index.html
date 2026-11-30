@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>POS Systems — Pharmacy, Grocery, Clothing, Restaurants</title>
-  <meta name="description" content="Four point-of-sale systems built for pharmacy, grocery, clothing and restaurants. React interfaces, offline-first registers and sales reporting.">
+  <meta name="description" content="Four point-of-sale systems for pharmacy, grocery, clothing and restaurants — billing, inventory, prescriptions, sizes and order queues. Built in React. For sale — contact the developer.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b0a09'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%234169e1'%3EM%3C%2Ftext%3E%3C%2Fsvg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,12 +18,14 @@
   <a class="ticker__link" href="mailto:mandeep.dev1309@gmail.com?subject=POS%20Systems%20enquiry">
     <span class="sr-only">POS Systems are for sale. Contact the developer at mandeep.dev1309@gmail.com.</span>
     <span class="ticker__track" aria-hidden="true">
-      <span class="ticker__group">POS Systems — For sale — Buy it — Contact the developer —</span>
-      <span class="ticker__group">POS Systems — For sale — Buy it — Contact the developer —</span>
-      <span class="ticker__group">POS Systems — For sale — Buy it — Contact the developer —</span>
-      <span class="ticker__group">POS Systems — For sale — Buy it — Contact the developer —</span>
-      <span class="ticker__group">POS Systems — For sale — Buy it — Contact the developer —</span>
-      <span class="ticker__group">POS Systems — For sale — Buy it — Contact the developer —</span>
+      <span class="ticker__group">POS Systems Are For Sale — Contact the Developer: <span class="ticker__email">mandeep.dev1309@gmail.com</span><span class="ticker__sep">•</span></span>
+      <span class="ticker__group">POS Systems Are For Sale — Contact the Developer: <span class="ticker__email">mandeep.dev1309@gmail.com</span><span class="ticker__sep">•</span></span>
+      <span class="ticker__group">POS Systems Are For Sale — Contact the Developer: <span class="ticker__email">mandeep.dev1309@gmail.com</span><span class="ticker__sep">•</span></span>
+      <span class="ticker__group">POS Systems Are For Sale — Contact the Developer: <span class="ticker__email">mandeep.dev1309@gmail.com</span><span class="ticker__sep">•</span></span>
+      <span class="ticker__group">POS Systems Are For Sale — Contact the Developer: <span class="ticker__email">mandeep.dev1309@gmail.com</span><span class="ticker__sep">•</span></span>
+      <span class="ticker__group">POS Systems Are For Sale — Contact the Developer: <span class="ticker__email">mandeep.dev1309@gmail.com</span><span class="ticker__sep">•</span></span>
+      <span class="ticker__group">POS Systems Are For Sale — Contact the Developer: <span class="ticker__email">mandeep.dev1309@gmail.com</span><span class="ticker__sep">•</span></span>
+      <span class="ticker__group">POS Systems Are For Sale — Contact the Developer: <span class="ticker__email">mandeep.dev1309@gmail.com</span><span class="ticker__sep">•</span></span>
     </span>
   </a>
 </div>
@@ -33,146 +35,271 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     Portfolio
   </a>
-  <p class="pbar__label mono">[ POS Systems ]</p>
-  <p class="pbar__meta mono">[ 04 products · for sale ]</p>
+  <p class="pbar__label mono">POS Systems</p>
+  <p class="pbar__meta mono">04 products · For sale</p>
   <div class="pbar__progress" aria-hidden="true"><span></span></div>
 </header>
 
 <main>
 
   <section class="phero wrap" aria-labelledby="pos-title">
-    <p class="phero__eyebrow mono reveal">[ Point of sale · four systems ]</p>
     <h1 class="phero__title reveal reveal-lines" id="pos-title">
       <span class="is-quiet">Powerful</span>
       <span>POS <em>Systems</em></span>
     </h1>
 
     <div class="phero__row">
-      <p class="phero__lead reveal">Point-of-sale systems for pharmacy, grocery, clothing and restaurants — one interface language, four counter-specific builds.</p>
+      <div class="phero__intro">
+        <p class="phero__lead reveal">Four counter-specific point-of-sale systems — pharmacy, grocery, clothing and restaurant. One interface language, with the inventory, prescriptions, sizes and order queue each counter actually needs.</p>
+        <div class="phero__actions reveal">
+          <a class="btn" href="#products">
+            <span class="btn__label mono">Explore POS systems</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn-ghost mono" href="mailto:mandeep.dev1309@gmail.com?subject=POS%20Systems%20enquiry">Contact developer</a>
+        </div>
+      </div>
 
       <dl class="facts reveal reveal-stagger">
         <div><dt>Products</dt><dd>04 builds</dd></div>
-        <div><dt>Stack</dt><dd>React · SQL</dd></div>
+        <div><dt>Build</dt><dd>React</dd></div>
         <div><dt>Interface</dt><dd>Web · desktop</dd></div>
         <div><dt>Status</dt><dd>For sale</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="plist wrap" aria-labelledby="ledger-title">
-    <div class="plist__head">
-      <h2 class="mono" id="ledger-title">[ The four registers ]</h2>
-      <p class="mono-sm">01 — 04</p>
+  <section class="suite wrap" id="products" aria-labelledby="suite-title">
+    <div class="suite__head">
+      <h2 class="suite__title" id="suite-title">Four registers, one system language</h2>
+      <p class="suite__note">Each build is shaped around the way its counter works — medicine and prescriptions, grocery stock, clothing sizes, or a live restaurant order queue.</p>
     </div>
 
-    <ol class="plist__rows">
+    <ol class="suite__grid">
 
-      <li class="prow reveal" style="--accent:#4169e1">
-        <a class="prow__link" href="details.html">
-          <span class="prow__index">01</span>
-          <span class="prow__body">
-            <span class="prow__top">
-              <span class="prow__name">PharmacyPOS</span>
-              <span class="prow__tag mono">Pharmacy management</span>
+      <li class="product reveal" style="--accent:#4169e1">
+        <div class="product__head">
+          <span class="product__n mono">01</span>
+          <span class="product__badge mono">For sale</span>
+        </div>
+        <div class="product__ident">
+          <h3 class="product__name">PharmacyPOS</h3>
+          <p class="product__tag">Complete pharmacy solution</p>
+        </div>
+
+        <figure class="product__media">
+          <span class="shot">
+            <span class="shot__bar">
+              <span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span>
+              <span class="shot__name">PharmacyPOS — Billing</span>
             </span>
-            <span class="prow__desc">Complete pharmacy management system with POS, inventory and prescription tracking.</span>
-            <span class="prow__pills"><span>POS System</span><span>Inventory</span><span>Prescriptions</span></span>
+            <img src="pharmecy/01-billing.png" alt="PharmacyPOS billing screen with a medicine grid and cart" width="1280" height="800" loading="lazy">
           </span>
-          <span class="prow__media">
-            <img src="pharmecy/01-billing.png" alt="PharmacyPOS billing screen with a medicine grid and empty cart" width="1280" height="800" loading="lazy">
-          </span>
-          <span class="prow__arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
+        </figure>
+
+        <p class="product__desc">Pharmacy counter software covering billing, real-time stock and digital prescription tracking, with customer records alongside.</p>
+
+        <ul class="product__features">
+          <li>Point-of-sale billing</li>
+          <li>Real-time inventory</li>
+          <li>Prescription tracking</li>
+          <li>Customer records</li>
+        </ul>
+
+        <dl class="product__meta">
+          <div><dt>Platform</dt><dd>Web · desktop</dd></div>
+          <div><dt>Build</dt><dd>React</dd></div>
+          <div><dt>Screens</dt><dd>05</dd></div>
+        </dl>
+
+        <div class="product__actions">
+          <a class="btn btn--sm" href="mailto:mandeep.dev1309@gmail.com?subject=PharmacyPOS%20enquiry">
+            <span class="btn__label mono">Enquire to buy</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn-ghost btn--sm mono" href="details.html">View details</a>
+        </div>
       </li>
 
-      <li class="prow reveal" style="--accent:#7bd88f">
-        <a class="prow__link" href="grosery.html">
-          <span class="prow__index">02</span>
-          <span class="prow__body">
-            <span class="prow__top">
-              <span class="prow__name">GroseryPOS</span>
-              <span class="prow__tag mono">Grocery management</span>
+      <li class="product reveal" style="--accent:#7bd88f">
+        <div class="product__head">
+          <span class="product__n mono">02</span>
+          <span class="product__badge mono">For sale</span>
+        </div>
+        <div class="product__ident">
+          <h3 class="product__name">GroseryPOS</h3>
+          <p class="product__tag">Complete grocery solution</p>
+        </div>
+
+        <figure class="product__media">
+          <span class="shot">
+            <span class="shot__bar">
+              <span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span>
+              <span class="shot__name">GroseryPOS — Billing</span>
             </span>
-            <span class="prow__desc">Grocery store management with POS, stock movement history and sales reporting.</span>
-            <span class="prow__pills"><span>POS System</span><span>Products</span><span>Analytics</span></span>
+            <img src="grosery/04-billing.png" alt="GroseryPOS billing screen with cart and totals" width="1280" height="800" loading="lazy">
           </span>
-          <span class="prow__media">
-            <img src="grosery/01-dashboard.png" alt="GroseryPOS dashboard with sales totals and low-stock alerts" width="1280" height="1128" loading="lazy">
-          </span>
-          <span class="prow__arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
+        </figure>
+
+        <p class="product__desc">Grocery store management from checkout to stock: a cart-based register, inventory with movement history and sales reporting.</p>
+
+        <ul class="product__features">
+          <li>Cart-based checkout</li>
+          <li>Stock movement history</li>
+          <li>Product catalogue &amp; pricing</li>
+          <li>Sales reports</li>
+        </ul>
+
+        <dl class="product__meta">
+          <div><dt>Platform</dt><dd>Web · desktop</dd></div>
+          <div><dt>Build</dt><dd>React</dd></div>
+          <div><dt>Screens</dt><dd>06</dd></div>
+        </dl>
+
+        <div class="product__actions">
+          <a class="btn btn--sm" href="mailto:mandeep.dev1309@gmail.com?subject=GroseryPOS%20enquiry">
+            <span class="btn__label mono">Enquire to buy</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn-ghost btn--sm mono" href="grosery.html">View details</a>
+        </div>
       </li>
 
-      <li class="prow reveal" style="--accent:#e0a458">
-        <a class="prow__link" href="clothing.html">
-          <span class="prow__index">03</span>
-          <span class="prow__body">
-            <span class="prow__top">
-              <span class="prow__name">ClothingPOS</span>
-              <span class="prow__tag mono">Clothing store management</span>
+      <li class="product reveal" style="--accent:#e0a458">
+        <div class="product__head">
+          <span class="product__n mono">03</span>
+          <span class="product__badge mono">For sale</span>
+        </div>
+        <div class="product__ident">
+          <h3 class="product__name">ClothingPOS</h3>
+          <p class="product__tag">Offline-first clothing store solution</p>
+        </div>
+
+        <figure class="product__media">
+          <span class="shot">
+            <span class="shot__bar">
+              <span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span>
+              <span class="shot__name">ClothingPOS — Checkout</span>
             </span>
-            <span class="prow__desc">Offline-capable POS for clothing stores with size-based inventory and per-size pricing.</span>
-            <span class="prow__pills"><span>POS System</span><span>Size Tracking</span><span>Offline</span></span>
+            <img src="clothing/02-pos.png" alt="ClothingPOS checkout with size selection and cart" width="1280" height="800" loading="lazy">
           </span>
-          <span class="prow__media">
-            <img src="clothing/01-dashboard.png" alt="ClothingPOS dashboard with today's sales and stock by size" width="1280" height="895" loading="lazy">
-          </span>
-          <span class="prow__arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
+        </figure>
+
+        <p class="product__desc">A clothing register built around sizes — per-size pricing and stock from S to XL, customer history and offline-first cloud sync.</p>
+
+        <ul class="product__features">
+          <li>Size-based stock (S–XL)</li>
+          <li>Per-size pricing</li>
+          <li>Customer purchase history</li>
+          <li>Offline-first sync</li>
+        </ul>
+
+        <dl class="product__meta">
+          <div><dt>Platform</dt><dd>Web · desktop</dd></div>
+          <div><dt>Build</dt><dd>React · Supabase</dd></div>
+          <div><dt>Screens</dt><dd>06</dd></div>
+        </dl>
+
+        <div class="product__actions">
+          <a class="btn btn--sm" href="mailto:mandeep.dev1309@gmail.com?subject=ClothingPOS%20enquiry">
+            <span class="btn__label mono">Enquire to buy</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn-ghost btn--sm mono" href="clothing.html">View details</a>
+        </div>
       </li>
 
-      <li class="prow reveal" style="--accent:#e2655b">
-        <a class="prow__link" href="restpos.html">
-          <span class="prow__index">04</span>
-          <span class="prow__body">
-            <span class="prow__top">
-              <span class="prow__name">RestPOS</span>
-              <span class="prow__tag mono">Restaurant management</span>
+      <li class="product reveal" style="--accent:#e2655b">
+        <div class="product__head">
+          <span class="product__n mono">04</span>
+          <span class="product__badge mono">For sale</span>
+        </div>
+        <div class="product__ident">
+          <h3 class="product__name">RestPOS</h3>
+          <p class="product__tag">Fast-food restaurant solution</p>
+        </div>
+
+        <figure class="product__media">
+          <span class="shot">
+            <span class="shot__bar">
+              <span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span>
+              <span class="shot__name">RestPOS — Register</span>
             </span>
-            <span class="prow__desc">Fast-food register with a single-screen menu grid, live order queue and menu variants.</span>
-            <span class="prow__pills"><span>POS System</span><span>Order Queue</span><span>Reports</span></span>
+            <img src="restpos/02-pos.png" alt="RestPOS single-screen menu grid with cart" width="1280" height="832" loading="lazy">
           </span>
-          <span class="prow__media">
-            <img src="restpos/01-dashboard.png" alt="RestPOS dashboard with open orders and daily revenue" width="1280" height="800" loading="lazy">
-          </span>
-          <span class="prow__arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
+        </figure>
+
+        <p class="product__desc">A fast-food and takeaway register with a single-screen menu grid, a live order queue with timers and menu variants.</p>
+
+        <ul class="product__features">
+          <li>Single-screen menu &amp; cart</li>
+          <li>Live order queue</li>
+          <li>Menu categories &amp; variants</li>
+          <li>Sales reports</li>
+        </ul>
+
+        <dl class="product__meta">
+          <div><dt>Platform</dt><dd>Web · desktop</dd></div>
+          <div><dt>Build</dt><dd>React</dd></div>
+          <div><dt>Screens</dt><dd>06</dd></div>
+        </dl>
+
+        <div class="product__actions">
+          <a class="btn btn--sm" href="mailto:mandeep.dev1309@gmail.com?subject=RestPOS%20enquiry">
+            <span class="btn__label mono">Enquire to buy</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn-ghost btn--sm mono" href="restpos.html">View details</a>
+        </div>
       </li>
 
     </ol>
   </section>
 
-  <section class="pcta wrap reveal reveal-stagger" aria-labelledby="pos-cta">
-    <div>
-      <h2 class="pcta__title" id="pos-cta">Need a register built for <em>your counter?</em></h2>
-      <p class="pcta__note">The suite is for sale, and each build can be adapted to a specific catalogue, tax setup or receipt format.</p>
+  <section class="pcontact wrap reveal" id="contact" aria-labelledby="contact-title">
+    <div class="pcontact__intro">
+      <h2 class="pcontact__title" id="contact-title">Talk to the developer about <em>your counter.</em></h2>
+      <p class="pcontact__note">All four systems are for sale. Tell me which register fits your counter and I’ll send the details.</p>
     </div>
-    <div class="pcta__actions">
-      <a class="btn" href="mailto:mandeep.dev1309@gmail.com?subject=POS%20Systems%20enquiry">
-        <span class="btn__label mono">Start a conversation</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="btn-ghost mono" href="../index.html">
-        Portfolio
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+    <div class="pcontact__card">
+      <p class="pcontact__k mono">Direct contact</p>
+      <a class="pcontact__mail" href="mailto:mandeep.dev1309@gmail.com">mandeep.dev1309@gmail.com</a>
+      <div class="pcontact__actions">
+        <a class="btn" href="mailto:mandeep.dev1309@gmail.com?subject=POS%20Systems%20enquiry">
+          <span class="btn__label mono">Start a conversation</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn-ghost mono" href="../index.html">Portfolio</a>
+      </div>
     </div>
   </section>
 
 </main>
 
-<footer class="pfoot wrap">
-  <p class="mono-sm">© 2026 POS Systems</p>
-  <p class="mono-sm"><a href="mailto:mandeep.dev1309@gmail.com">mandeep.dev1309@gmail.com</a></p>
-  <p class="mono-sm"><a href="../index.html">← Back to portfolio</a></p>
+<footer class="pfoot pfoot--full wrap">
+  <div class="pfoot__grid">
+    <div class="pfoot__brand">
+      <p class="pfoot__mark">POS Systems</p>
+      <p class="pfoot__blurb">Four point-of-sale systems for pharmacy, grocery, clothing and restaurants — built and sold directly by an independent developer.</p>
+    </div>
+    <nav class="pfoot__col" aria-labelledby="foot-products">
+      <p class="mono-sm" id="foot-products">Products</p>
+      <a href="details.html">PharmacyPOS</a>
+      <a href="grosery.html">GroseryPOS</a>
+      <a href="clothing.html">ClothingPOS</a>
+      <a href="restpos.html">RestPOS</a>
+    </nav>
+    <div class="pfoot__col">
+      <p class="mono-sm">Contact</p>
+      <a href="mailto:mandeep.dev1309@gmail.com">mandeep.dev1309@gmail.com</a>
+      <a href="../index.html">Portfolio</a>
+      <span class="pfoot__note mono-sm">For sale · 04 builds</span>
+    </div>
+  </div>
+  <div class="pfoot__bottom">
+    <p class="mono-sm">© 2026 POS Systems</p>
+    <p class="mono-sm">Built by Mandeep Singh</p>
+  </div>
 </footer>
 
 <script>
@@ -217,6 +344,8 @@
     }
   })();
 </script>
+
+<script src="pos.js"></script>
 
 </body>
 </html>
