@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClothingPOS — POS Systems</title>
+  <meta name="description" content="A fast, offline-capable point-of-sale system for clothing stores — size-based pricing and stock tracking across S, M, L and XL, customer management and cloud sync.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230b0a09'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%234169e1'%3EM%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pos.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body style="--accent:#e0a458">
+
+<header class="pbar wrap">
+  <a class="pill mono" href="index.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Products
+  </a>
+  <p class="pbar__label mono">[ ClothingPOS ]</p>
+  <p class="pbar__meta mono">[ 03 / 04 ]</p>
+</header>
+
+<main>
+
+  <section class="dhero wrap" aria-labelledby="product-title">
+    <div class="dhero__info reveal">
+      <p class="mono-sm">[ Clothing · build 03 ]</p>
+      <h1 class="dhero__title" id="product-title">ClothingPOS</h1>
+      <p class="dhero__tagline mono">Offline-first clothing store solution</p>
+      <p class="dhero__desc">A fast, offline-capable point-of-sale system for clothing stores — size-based pricing and stock tracking across S, M, L and XL, customer management and cloud sync.</p>
+      <dl class="facts dhero__facts">
+        <div><dt>Interface</dt><dd>Web · desktop</dd></div>
+        <div><dt>Modules</dt><dd>06 screens</dd></div>
+        <div><dt>Build</dt><dd>React</dd></div>
+        <div><dt>Status</dt><dd>For sale</dd></div>
+      </dl>
+      <div class="dhero__actions">
+        <a class="btn" href="mailto:mandeep.dev1309@gmail.com?subject=ClothingPOS%20enquiry">
+          <span class="btn__label mono">Contact developer</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn-ghost mono" href="index.html">All products</a>
+      </div>
+    </div>
+
+    <figure class="dhero__shot reveal">
+        <span class="shot">
+          <span class="shot__bar"><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__name">ClothingPOS — Dashboard</span></span>
+          <img src="clothing/01-dashboard.png" alt="ClothingPOS dashboard with today&#x27;s sales and stock by size" width="1280" height="895">
+        </span>
+    </figure>
+  </section>
+
+  <section class="dgallery wrap" aria-labelledby="shots-title">
+    <div class="dgallery__head">
+      <h2 class="mono" id="shots-title">[ Screenshots ]</h2>
+      <p class="mono-sm">06 frames</p>
+    </div>
+    <ul class="dgrid">
+      <li>
+        <button class="tile" type="button" data-full="clothing/01-dashboard.png" data-cap="Dashboard">
+        <span class="shot">
+          <span class="shot__bar"><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__name">Dashboard</span></span>
+          <img src="clothing/01-dashboard.png" alt="ClothingPOS dashboard with today&#x27;s sales and stock by size" width="1280" height="895" loading="lazy">
+        </span>
+          <span class="tile__cap mono-sm"><span>Dashboard</span><span>01</span></span>
+        </button>
+      </li>
+      <li>
+        <button class="tile" type="button" data-full="clothing/02-pos.png" data-cap="POS">
+        <span class="shot">
+          <span class="shot__bar"><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__name">POS</span></span>
+          <img src="clothing/02-pos.png" alt="ClothingPOS checkout with size selection and cart" width="1280" height="800" loading="lazy">
+        </span>
+          <span class="tile__cap mono-sm"><span>POS</span><span>02</span></span>
+        </button>
+      </li>
+      <li>
+        <button class="tile" type="button" data-full="clothing/03-products.png" data-cap="Products">
+        <span class="shot">
+          <span class="shot__bar"><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__name">Products</span></span>
+          <img src="clothing/03-products.png" alt="ClothingPOS product catalogue with per-size stock" width="1280" height="800" loading="lazy">
+        </span>
+          <span class="tile__cap mono-sm"><span>Products</span><span>03</span></span>
+        </button>
+      </li>
+      <li>
+        <button class="tile" type="button" data-full="clothing/04-orders.png" data-cap="Orders">
+        <span class="shot">
+          <span class="shot__bar"><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__name">Orders</span></span>
+          <img src="clothing/04-orders.png" alt="ClothingPOS order history and receipts" width="1280" height="800" loading="lazy">
+        </span>
+          <span class="tile__cap mono-sm"><span>Orders</span><span>04</span></span>
+        </button>
+      </li>
+      <li>
+        <button class="tile" type="button" data-full="clothing/05-inventory.png" data-cap="Inventory">
+        <span class="shot">
+          <span class="shot__bar"><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__name">Inventory</span></span>
+          <img src="clothing/05-inventory.png" alt="ClothingPOS inventory by size and colour" width="1280" height="800" loading="lazy">
+        </span>
+          <span class="tile__cap mono-sm"><span>Inventory</span><span>05</span></span>
+        </button>
+      </li>
+      <li>
+        <button class="tile" type="button" data-full="clothing/06-settings.png" data-cap="Settings">
+        <span class="shot">
+          <span class="shot__bar"><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__name">Settings</span></span>
+          <img src="clothing/06-settings.png" alt="ClothingPOS store and sync settings" width="1280" height="1010" loading="lazy">
+        </span>
+          <span class="tile__cap mono-sm"><span>Settings</span><span>06</span></span>
+        </button>
+      </li>
+    </ul>
+  </section>
+
+  <section class="dfeatures wrap" aria-labelledby="features-title">
+    <div class="dfeatures__head">
+      <h2 class="mono" id="features-title">[ Key features ]</h2>
+      <p class="mono-sm">04 items</p>
+    </div>
+    <ol>
+      <li class="dfeat">
+        <span class="dfeat__n">01</span>
+        <span class="dfeat__name">Point-of-Sale</span>
+        <span class="dfeat__desc">Fast and intuitive checkout experience</span>
+      </li>
+      <li class="dfeat">
+        <span class="dfeat__n">02</span>
+        <span class="dfeat__name">Size-Based Inventory</span>
+        <span class="dfeat__desc">Track stock by size (S, M, L, XL) with per-size pricing</span>
+      </li>
+      <li class="dfeat">
+        <span class="dfeat__n">03</span>
+        <span class="dfeat__name">Customer Management</span>
+        <span class="dfeat__desc">Build customer relationships with purchase history</span>
+      </li>
+      <li class="dfeat">
+        <span class="dfeat__n">04</span>
+        <span class="dfeat__name">Cloud Sync</span>
+        <span class="dfeat__desc">Offline-first with automatic Supabase sync</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="dcta wrap reveal">
+    <h2 class="dcta__title">Ready to digitise your <em>clothing store?</em></h2>
+    <p class="dcta__note">Get in touch to learn more about ClothingPOS.</p>
+    <div class="pcta__actions">
+      <a class="btn" href="mailto:mandeep.dev1309@gmail.com?subject=ClothingPOS%20enquiry">
+        <span class="btn__label mono">Contact developer</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn-ghost mono" href="index.html">All products</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pfoot wrap">
+  <p class="mono-sm">© 2026 POS Systems</p>
+  <p class="mono-sm"><a href="mailto:mandeep.dev1309@gmail.com">mandeep.dev1309@gmail.com</a></p>
+  <p class="mono-sm"><a href="../index.html">← Back to portfolio</a></p>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+  <button class="lightbox__close" type="button" aria-label="Close preview">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+  </button>
+  <div class="lightbox__inner">
+    <img id="lightbox-img" src="" alt="">
+    <p class="lightbox__cap mono" id="lightbox-cap"></p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      items.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    var box = document.getElementById('lightbox');
+    var img = document.getElementById('lightbox-img');
+    var cap = document.getElementById('lightbox-cap');
+    var close = box.querySelector('.lightbox__close');
+    var last = null;
+
+    function open(button) {
+      last = button;
+      img.src = button.getAttribute('data-full');
+      img.alt = button.getAttribute('data-cap');
+      cap.textContent = button.getAttribute('data-cap');
+      box.hidden = false;
+      box.classList.add('is-open');
+      document.body.classList.add('is-locked');
+      close.focus();
+    }
+
+    function shut() {
+      box.classList.remove('is-open');
+      box.hidden = true;
+      document.body.classList.remove('is-locked');
+      img.removeAttribute('src');
+      if (last) last.focus();
+    }
+
+    document.querySelectorAll('.tile').forEach(function (button) {
+      button.addEventListener('click', function () { open(button); });
+    });
+
+    close.addEventListener('click', shut);
+    box.addEventListener('click', function (event) { if (event.target === box) shut(); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && box.classList.contains('is-open')) shut();
+    });
+  })();
+</script>
+
+</body>
+</html>

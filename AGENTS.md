@@ -27,6 +27,7 @@ Live: <https://mandeep-75.github.io/mandeep-portfolio/>
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Markup, inline styles and inline motion scripts. |
+| `pos/` | POS design showcase route (`/pos/`): gallery `index.html`, `details.html` (PharmacyPOS), `grosery.html`, `clothing.html`, `restpos.html`, plus one folder of screenshots per product. Copied from the `pos-design-showcase` repo; links inside it are relative and flat. |
 | `assets/` | Project stills, service-card placeholders and `coc-bot.mp4`. |
 | `package.json` | Three identical `python3 -m http.server` scripts. No dependencies. |
 | `LICENSE` | MIT licence, retained from the original template. |
@@ -53,6 +54,12 @@ are untracked leftovers from a `pnpm` run; there are no dependencies, so do not
   on them.
 - **Images stay local.** Do not hotlink remote image URLs. The service-card
   images are temporary Unsplash placeholders, listed in `CREDITS.md`.
+- **`pos/` is a self-contained sub-site.** It is a copied static showcase that
+  mirrors the portfolio's dark editorial tokens with its own `pos.css` and inline
+  reveal script. Its pages link to each other by bare filename
+  (`details.html`), so keep them flat inside `pos/`; only `pos/index.html` links
+  back out, via `../index.html`. Do not import the portfolio's `m-*` classes
+  into it or vice versa.
 - **Do not invent facts, prices or employment history.** The copy is
   deliberately general; keep it honest.
 - Email is `mandeep.dev1309@gmail.com`. Socials are GitHub, LinkedIn, X and

@@ -27,6 +27,7 @@ static file server works.
 | Path | Purpose |
 | --- | --- |
 | `index.html` | The whole site: markup, styles and motion scripts. |
+| `pos/` | The POS design showcase: `index.html` gallery plus four product pages. |
 | `assets/` | Project stills, service-card placeholders and the CoC Bot demo. |
 | `CREDITS.md` | Font, image and video attribution. |
 | `AGENTS.md` | Notes for people and AI agents editing the site. |
