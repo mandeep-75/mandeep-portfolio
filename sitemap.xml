@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sitemap for the Mandeep Singh portfolio.
+  Served at https://mandeep-75.github.io/mandeep-portfolio/sitemap.xml
+  Submit that exact URL in Google Search Console > Indexing > Sitemaps.
+
+  Every <loc> must be absolute and must match the URL the page is served
+  from. If the site ever moves to a custom domain, rewrite all six.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://mandeep-75.github.io/mandeep-portfolio/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://mandeep-75.github.io/mandeep-portfolio/pos/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mandeep-75.github.io/mandeep-portfolio/pos/details.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mandeep-75.github.io/mandeep-portfolio/pos/grosery.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mandeep-75.github.io/mandeep-portfolio/pos/clothing.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mandeep-75.github.io/mandeep-portfolio/pos/restpos.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

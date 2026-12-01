@@ -1,0 +1,16 @@
+# robots.txt — Mandeep Singh portfolio
+#
+# IMPORTANT: crawlers only read robots.txt from the HOST ROOT, i.e.
+# https://mandeep-75.github.io/robots.txt — not from inside the
+# /mandeep-portfolio/ project path. While this site is a GitHub Pages project
+# site, this file is therefore NOT authoritative and Google will ignore it.
+# It becomes authoritative the moment the site moves to its own domain.
+#
+# Nothing here is load-bearing. Indexing is controlled by the
+# <meta name="robots"> tags in the HTML (which always apply) and by submitting
+# the sitemap in Search Console (which does not depend on this file).
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mandeep-75.github.io/mandeep-portfolio/sitemap.xml
